@@ -34,12 +34,18 @@ for b, x in sorted(d['mdS_minus_lin'].items(), key=lambda t: float(t[0])):
 rows['tab:alldS'] = r
 r = []
 f = lambda v: '--' if v is None else f'{100*v:.0f}'
+r2 = lambda v: '--' if v is None else f'{v:.2f}'
 for t in d['isentropes_all']:
     q, c = t['q'], t['cl']
     r.append(f"{t['trace'][-3:]} & {t['Ti']:.2f} & {f(q['rms_modelwin'])} & {f(c.get('rms_qleg'))} & {f(q['rms_datawin'])} & "
-             f"{f(c['rms_datawin'])} & {c['ratio_0p5T']:.2f} & {c['ratio_3p5T']:.2f} \\\\")
+             f"{f(c['rms_datawin'])} & {r2(q['ratio_1p8T'])}/{r2(c['ratio_1p8T'])} & {c['ratio_0p5T']:.2f} & {c['ratio_3p5T']:.2f} \\\\")
 rows['tab:alliso'] = r
-p = ROOT + '/supplementary.tex'; s = open(p).read()
+p = ROOT + '/supplementary.tex'
+if not os.path.exists(p):                         # data archive: no LaTeX source, print the table bodies instead
+    for lab, rr in rows.items():
+        print('%', lab); print('\n'.join(rr))
+    raise SystemExit
+s = open(p).read()
 for lab, rr in rows.items():
     i = s.index('\\label{' + lab + '}'); j = s.index('\\midrule', i) + len('\\midrule\n'); k = s.index('\\bottomrule', j)
     s = s[:j] + '\n'.join(rr) + '\n' + s[k:]

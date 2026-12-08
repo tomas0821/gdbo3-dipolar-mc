@@ -305,7 +305,7 @@ def fig4():
     OUT['M0p4K_PT'] = dict(B_int=BINT.tolist(), B_app_SC=Bapp(BINT, mPT, Np).tolist(), B_app_S=Bapp(BINT, mPT, Np, 'S').tolist(), m=mPT.tolist())
     g0c = gsel(rM, 'grid', axis='c', T=[0.05])[0]
     B0, m0, _ = grid_curve(rM, g0c, 0.05, (m_, me_))
-    b.plot(Bapp(B0, m0, Np, 'S'), m0, '-', color=C4, lw=0.9, alpha=0.85, label='model, T → 0 (S)')
+    b.plot(Bapp(B0, m0, Np, 'S'), m0, '-', color=C4, lw=0.9, alpha=0.85, label='model, 0.05 K anneal (S)')
     gTa = gsel(rM, 'grid', axis='a', T=[0.4, 1.2])[0]
     Ba, ma, _ = grid_curve(rM, gTa, 0.4, (m_, me_))
     b.plot(Bapp(Ba, ma, Nq), ma, '-', color=C2, lw=1.1, label='model ∥ a, 0.4 K')
@@ -551,9 +551,18 @@ def compare_all():
                             Bmin_modelwin=float(Bl[ok][a_].min()) if a_.sum() > 3 else None,
                             rms_datawin=float(np.sqrt(np.mean(dev[b_] ** 2))) if b_.sum() > 3 else None,
                             maxdev_datawin=float(dev[b_][np.argmax(np.abs(dev[b_]))]) if b_.sum() > 3 else None,
-                            ratio_0p5T=float(np.interp(0.5, Bl[ok][::-1], tm[::-1]) / np.interp(0.5, Bs, Ts)),
-                            ratio_1p8T=float(np.interp(1.8, Bl[ok][::-1], tm[::-1]) / np.interp(1.8, Bs, Ts)),
-                            ratio_3p5T=float(np.interp(3.5, Bl[ok][::-1], tm[::-1]) / np.interp(3.5, Bs, Ts)))
+                            # None where the isentrope cannot be solved at that field (it falls below 0.2 K, the
+                            # lowest ladder temperature); interpolating across such gaps gave spurious ratios
+                            **{f'ratio_{bb:g}T'.replace('.', 'p'): (float(np.interp(bb, Bl[ok][::-1], tm[::-1]) / np.interp(bb, Bs, Ts))
+                                                                     if np.isfinite(T_of_S(Si, bb, Np, Q=Q, Tmin=0.2)) else None)
+                               for bb in (0.5, 1.8, 3.5)})
+            # demagnetising factor changed by -0.2 / +0.2: model/measured temperature at 1.8 T (inside the plateau)
+            r_ = []
+            for dN in (-0.2, 0.2):
+                Sn = np.interp(np.log(Ti), np.log(Tc), at_applied(Bi, Np + dN, Q=Q))
+                tn = T_of_S(Sn, 1.8, Np + dN, Q=Q, Tmin=0.2)
+                r_.append(float(tn / np.interp(1.8, Bs, Ts)) if np.isfinite(tn) else None)
+            rec[key]['ratio_1p8T_Nm0.2_Np0.2'] = r_
         rec['Bmin_datawin'] = float(Bs[Ts >= 0.9].min()) if (Ts >= 0.9).any() else None
         # classical rms on the corrected model's own window (the high-field leg), for a like-for-like comparison
         if rec['q']['Bmin_modelwin'] is not None:

@@ -75,6 +75,12 @@ python fig2_fit.py         # Fig. 2
 
 ## Versions
 
+- **v1.2:** `results.py` no longer interpolates an isentrope across fields where it falls below 0.2 K, the lowest
+  ladder temperature. In `numbers.json` (`compare_all.isentropes_all`), 28 Bose-corrected ratios at 0.5, 1.8 and 3.5 T
+  that came from such interpolation are now null. The demagnetising-factor sensitivity of the 1.8 T ratio
+  (`ratio_1p8T_Nm0.2_Np0.2`) is added. `si_tables.py` adds the 1.8 T column of Supplementary Table S10 and prints the
+  table bodies when the LaTeX source is absent, as in this archive. Fig. 4b labels the T → 0 curve as a 0.05 K anneal.
+  All other numbers and every simulation output are unchanged from v1.1.
 - **v1.1:** adds `cw_shared_c.py` and its output `manuscript/cw_shared_c.json`. Every figure is redrawn for the journal's
   two-column layout. Fig. S2 gains the in-plane curve of the J′/J = −0.05, Θ = −5.1 K point. `numbers.json` and all
   simulation outputs are unchanged from v1.0.
