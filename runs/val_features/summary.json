@@ -1,0 +1,215 @@
+{
+ "config": {
+  "tag": "val_features",
+  "_doc": "Production-feature test at the pilot point (J'/J=-0.15, Theta_exch=-4.9 K, 576 spins in the commensurate 4x4x3 box): accurate Ewald, exact on-site MH, 2 OR per sweep; zero-field PT ladder 0.3-60 K (2 copies; dlnT 0.03 below 2 K) for C, O_z/O_xy, Binder and the E/T^2 entropy; 8 PT copies 2-40 K for chi along a, b, c*; a PT ladder inside the plateau (b=0.35) to 60 K; up/down field branches at 0.4 K across the upper plateau edge (4 chains each).",
+  "seed": 11,
+  "lattice": {
+   "kind": "real",
+   "cells": [
+    4,
+    4,
+    3
+   ]
+  },
+  "model": {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "dipolar": true,
+   "scaling": "SC",
+   "ewald": "accurate"
+  },
+  "sampler": {
+   "block": 96,
+   "n_or": 2,
+   "onsite": "mh",
+   "graph": true
+  },
+  "schedule": {
+   "anneal": 500,
+   "T_hot": 8.0,
+   "equil": 1000,
+   "measure": 4000,
+   "meas_every": 2,
+   "pt_every": 5,
+   "block_meas": 100,
+   "checkpoint_every": 500
+  },
+  "replicas": [
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.3,
+      2.0,
+      0.03
+     ],
+     "list": [
+      2.2,
+      2.5,
+      2.9,
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3,
+      12.5,
+      15.2,
+      18.5,
+      22.5,
+      27.4,
+      33.3,
+      40.5,
+      49.3,
+      60.0
+     ]
+    },
+    "pt": true,
+    "copies": 2
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      2.0,
+      40.0,
+      40
+     ]
+    },
+    "pt": true,
+    "copies": 8
+   },
+   {
+    "kind": "tladder",
+    "b": 0.35,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.3,
+      2.0,
+      0.03
+     ],
+     "list": [
+      2.2,
+      2.5,
+      2.9,
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3,
+      12.5,
+      15.2,
+      18.5,
+      22.5,
+      27.4,
+      33.3,
+      40.5,
+      49.3,
+      60.0
+     ]
+    },
+    "pt": true
+   },
+   {
+    "kind": "branch",
+    "direction": "up",
+    "T": 0.4,
+    "axis": "c",
+    "b": {
+     "lin": [
+      0.4,
+      0.7,
+      16
+     ]
+    },
+    "stage_sweeps": 200,
+    "copies": 4
+   },
+   {
+    "kind": "branch",
+    "direction": "down",
+    "T": 0.4,
+    "axis": "c",
+    "b": {
+     "lin": [
+      0.4,
+      0.7,
+      16
+     ]
+    },
+    "stage_sweeps": 200,
+    "copies": 4
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.08,
+      0.8,
+      25
+     ]
+    }
+   }
+  ]
+ },
+ "model": {
+  "N": 576,
+  "lattice": "real",
+  "cells": [
+   4,
+   4,
+   3
+  ],
+  "J_mK": 163.74269005847952,
+  "Jp_mK": -24.561403508771928,
+  "zJ": 6,
+  "zJp": 2,
+  "theta_exch": -4.9,
+  "scaling": "SC",
+  "Bsat_cl_T": 4.353443374479149,
+  "ewald": {
+   "alpha": 0.21110407430863415,
+   "n_k": 7234,
+   "n_shifts": 125,
+   "mode": "accurate"
+  },
+  "sublattice": {
+   "phase_residual": 0.025636039265068522,
+   "layers_consistent": true,
+   "proper_colouring": true,
+   "stacking_consistent": true,
+   "Jp_bonds_off_sublattice": 0,
+   "n_Jp": 576,
+   "counts": [
+    192,
+    192,
+    192
+   ]
+  },
+  "w2_per_spin": 145.39137749259052,
+  "V_A3": 32534.784300273142
+ },
+ "hash": "5fd3673e7ff2",
+ "Rn": 725,
+ "sweeps": {
+  "anneal": 500,
+  "equil": 1000,
+  "measure": 4000,
+  "n_or": 2
+ },
+ "elapsed_min": 18.345326725641886,
+ "nmeas": 2000,
+ "graph": true
+}

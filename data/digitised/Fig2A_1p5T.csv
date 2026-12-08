@@ -1,0 +1,47 @@
+# Source: refs/Lin2026_Innovation_VoR_CC-BY.pdf (Lin et al., The Innovation 7, 101254 (2026), CC BY 4.0),
+#   PDF page 4 (printed p. 3), Figure 2A (main panel). Adapted from [Lin 2026], CC BY 4.0. Machine digitisation.
+# Axis labels as printed (main): x 'T (K)', y 'C_p (J mol^-1 K^-1 Gd)' [sic: printed exactly so; read as J mol-Gd^-1 K^-1, i.e. per mole of Gd = per formula unit]. Legend title 'Weak B_perp'.
+# Curve: B_perp = 1.5 T; series from fill colour, matching the legend symbol colour (legend order 0, 0.5, 1, 1.5 T, LuBO3).
+# y quantity is C_p itself (not C_p/T).
+# Pass A = vector ring-marker centres (bbox centre of the filled outer+inner circle path) from page.get_drawings().
+# Pass B = 600-dpi raster; ring (LuBO3: square) template correlation on a soft colour-membership map; paired to the nearest pass-A marker within 3 px (0.36 pt). Empty pass-B cell = marker hidden under another series or not resolved.
+# Pass A calibration (PDF pt): main x T(K) [pt]: 52.816pt->0; 75.393pt->1; 97.970pt->2; 120.521pt->3; 143.098pt->4; 165.677pt->5 (max tick residual 4.39e-04 data units) | main y Cp [pt]: 143.668pt->0; 118.402pt->10; 93.109pt->20; 67.843pt->30 (max tick residual 3.32e-03 data units)
+# Pass B calibration (600 dpi px): main x T(K) [px@600dpi]: 231.500px->0; 419.500px->1; 607.500px->2; 795.500px->3; 984.000px->4; 1172.500px->5 (max tick residual 1.82e-03 data units) | main y Cp [px@600dpi]: 821.500px->0; 611.500px->10; 400.500px->20; 189.500px->30 (max tick residual 1.90e-02 data units)
+# T_K is the pass-A temperature, T_K_passB the matched pass-B marker temperature. One row per plotted marker.
+# Markers centred at T > 5.0 K sit on the right frame edge and are only partly printed (clipped); their pass-A centre comes from the complete vector path, pass B is usually empty there.
+# Caveat: 1 T and 1.5 T are two close light blues (RGB 0.565,0.722,0.945 vs 0.659,0.827,1.0); pass A separates them exactly by the vector fill colour, pass B by a 26/255 colour tolerance.
+T_K,T_K_passB,Cp_passA,Cp_passB,Cp_mean
+0.405302,0.407675,1.60464,1.6122,1.60842
+0.43613,0.437836,1.84842,1.84932,1.84887
+0.470334,0.471198,2.11325,2.11149,2.11237
+0.505725,0.507832,2.40862,2.41233,2.41047
+0.545661,0.547077,2.7239,2.73051,2.7272
+0.586657,0.588606,3.06001,3.06506,3.06254
+0.6323,0.634076,3.41603,3.42184,3.41894
+0.680221,0.682953,3.78285,3.79517,3.78901
+0.732701,0.735297,4.18971,4.20043,4.19507
+0.788605,0.788931,4.60732,4.61199,4.60966
+0.849002,0.849176,5.04469,5.03921,5.04195
+0.914011,0.91493,5.54345,5.53477,5.53911
+0.984776,0.986143,6.03239,6.0307,6.03155
+1.06002,1.06141,6.58195,6.58033,6.58114
+1.14216,1.14426,7.21285,7.20972,7.21129
+1.23001,1.23131,8.00682,8.00742,8.00712
+1.32349,1.32497,9.01479,9.01494,9.01486
+1.42502,1.42654,10.3786,10.376,10.3773
+1.5345,1.53565,12.4348,12.4337,12.4342
+1.65202,1.65302,16.1396,16.1369,16.1383
+1.78087,1.7819,30.299,30.2921,30.2955
+1.91664,1.91786,7.46747,7.469,7.46824
+2.06489,2.06571,5.47275,5.47429,5.47352
+2.22682,2.22776,4.56677,4.56328,4.56503
+2.39911,2.39984,4.04713,4.05036,4.04874
+2.58501,2.58598,3.62947,3.63557,3.63252
+2.78003,2.78059,3.32425,3.32511,3.32468
+2.99559,2.99598,3.01946,3.02077,3.02012
+3.22486,3.22506,2.77469,2.77651,2.7756
+3.47464,3.47495,2.54096,2.54056,2.54076
+3.7404,3.74045,2.34738,2.34801,2.3477
+4.01074,4.01051,2.1944,2.19556,2.19498
+4.35401,4.35353,1.98096,1.98048,1.98072
+4.68708,4.68664,1.83778,1.83946,1.83862

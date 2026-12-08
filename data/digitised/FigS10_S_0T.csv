@@ -1,0 +1,48 @@
+# Source: refs/Lin2026_Innovation_SI_CC-BY.pdf (Lin et al., The Innovation 7, 101254 (2026), Supplemental Information, CC BY 4.0), PDF page 6, Figure S10 (embedded bitmap 846x637 px, xref 20, JPEG).
+# Adapted from [Lin 2026], CC BY 4.0. Machine digitisation of a raster figure.
+# Caption as printed: 'The magnetic entropy of GdBO3.' Legend: 0T, 0.5T, 1T, 1.5T, 2T, 2.5T, 3T, 5T, 7T, 9T. Printed annotation: 'Rln(8)' (dotted line). Main text: S_mag = integral of C_mag/T dT from 0.1 K, B_perp.
+# Axis labels as printed: x 'T (K)'; left y 'S_mag (J mole^-1 K^-1)'; right y 'S_mag (J Kg^-1 K^-1)'. Values are on the LEFT axis (J per mole of GdBO3 = per mole Gd, per K).
+# Pass A calibration (native px): x T(K): 74.500px->0; 190.000px->1; 305.000px->2; 420.500px->3; 536.000px->4; 651.000px->5 (max tick residual 1.69e-03 data units) | y-left S_mag(J/mol K): 64.000px->18; 219.000px->12; 374.000px->6; 529.000px->0 (max tick residual 7.11e-15 data units)
+# Pass B calibration (600 dpi render px): x T(K): 224.500px->0; 571.000px->1; 916.500px->2; 1263.000px->3; 1609.500px->4; 1955.000px->5 (max tick residual 1.13e-03 data units) | y-left S_mag(J/mol K): 194.500px->18; 659.000px->12; 1124.000px->6; 1589.500px->0 (max tick residual 3.23e-03 data units)
+# Right-axis ticks (not used; pass A): y-right S_mag(J/kg K): 111.000px->75; 250.000px->50; 389.500px->25; 529.000px->0 (max tick residual 3.59e-02 data units). Implied conversion (J/kg K) / (J/mol K) = 215.8 g/mol (GdBO3 formula mass 216.06 g/mol).
+# Series colours: legend symbols pass A: 0 T=(198,32,114); 0.5 T=(32,28,137); 1 T=(71,71,71); 1.5 T=(111,90,92); 2 T=(163,139,189); 2.5 T=(32,209,179); 3 T=(89,115,158); 5 T=(92,159,128); 7 T=(175,171,56); 9 T=(140,145,57); pass B: 0 T=(207,48,127); 0.5 T=(48,47,151); 1 T=(86,86,86); 1.5 T=(125,103,103); 2 T=(168,146,195); 2.5 T=(46,211,188); 3 T=(100,122,169); 5 T=(106,166,135); 7 T=(182,174,72); 9 T=(146,152,72). Re-estimated from each series' isolated plotted markers at T > 2.6 K (used for classification) pass A: 0 T=(198,32,114); 0.5 T=(18,27,124); 1 T=(71,71,71); 1.5 T=(103,87,88); 2 T=(163,139,189); 2.5 T=(34,195,171); 3 T=(88,109,150); 5 T=(86,157,125); 7 T=(180,159,46); 9 T=(134,144,36); pass B: 0 T=(207,48,126); 0.5 T=(48,47,151); 1 T=(86,86,86); 1.5 T=(120,105,105); 2 T=(168,146,195); 2.5 T=(50,203,178); 3 T=(110,127,167); 5 T=(102,169,137); 7 T=(191,174,75); 9 T=(143,152,53).
+# Marker ring radius (legend): pass A 4.74 px = 0.041 K = 0.183 J/mol K; pass B 14.28 px.
+# Method: plain nearest-colour classification (palette + white, tol 60 RGB; the 3T blue is ~ a 70% tint of the 0.5T navy, so mixing-segment rules fail); fixed-radius ring detector (own-colour ring cover >= 0.40, own-or-covering >= 0.65); a detection is dropped if another series' colour covers more of the ring at that centre, if it lies > max(3 MAD, 0.25 J/mol K) off a local linear fit (+/- 0.2 K), or if it breaks the monotone (non-decreasing within 0.15 J/mol K) sequence in T - S_mag is a cumulative integral of C/T.
+# Rows = detected ring centres of this series (pass A), with the matched pass-B centre. Where markers overlap (dense chains at low T) a row is a point on the chain centre line, not necessarily one measured point.
+# Ambiguity: 1T (dark grey) and 1.5T (grey-brown) differ by only ~40 RGB units, and 7T (yellow) / 9T (olive) by ~40; assignment is by nearest legend colour. Below ~0.6 K all curves pile up near S = 0-3 and markers of earlier-drawn series (legend order = drawing order; 9T on top) are partly hidden.
+# Curve: S_mag(T) at B = 0 T (legend colour).
+T_K,T_K_passB,S_J_per_molK_passA,S_J_per_molK_passB,S_J_per_molK_mean,ring_cover_A
+0.68161,0.677725,4.11643,4.11962,4.11803,0.6
+0.727641,0.726397,4.56739,4.57938,4.57339,0.6
+0.780537,0.781288,4.95972,4.94516,4.95244,0.62
+0.807498,0.80395,5.2346,5.23237,5.23349,0.69
+0.837662,0.843891,5.52975,5.53803,5.53389,0.79
+0.930647,0.929243,6.31322,6.312,6.31261,0.69
+0.973588,0.967103,6.66362,6.68387,6.67375,0.73
+1.01951,1.02131,7.03563,7.06975,7.05269,0.52
+1.06495,1.05949,7.31705,7.33061,7.32383,0.79
+1.10593,1.10159,7.56124,7.57336,7.5673,0.83
+1.14228,1.13968,7.82498,7.81176,7.81837,0.88
+1.20716,1.20881,8.2875,8.30744,8.29747,0.6
+1.25164,1.24682,8.53059,8.53466,8.53263,0.62
+1.35038,1.34827,9.1766,9.17339,9.17499,0.71
+1.41251,1.41919,9.51668,9.55279,9.53473,0.77
+1.45126,1.45505,9.69103,9.72134,9.70619,0.81
+1.51481,1.51795,10.1132,10.1055,10.1093,0.9
+1.62698,1.64466,10.8491,10.9279,10.8885,0.83
+1.69264,1.6878,11.2337,11.28,11.2568,0.9
+1.73518,1.73122,11.541,11.5742,11.5576,0.92
+2.01698,2.00517,12.815,12.7784,12.7967,0.81
+2.06832,2.07054,12.9612,12.9958,12.9785,0.65
+2.15246,2.15902,13.1594,13.1407,13.1501,0.92
+2.22249,2.22809,13.301,13.3082,13.3046,1
+2.30548,2.31503,13.4735,13.4982,13.4859,0.85
+2.49958,2.49992,13.8086,13.8254,13.817,0.81
+2.70226,2.70708,14.0949,14.1069,14.1009,0.79
+2.92015,2.91389,14.3476,14.3404,14.344,0.98
+3.1581,3.15896,14.5689,14.5839,14.5764,1
+3.41529,3.41346,14.7828,14.8248,14.8038,0.98
+3.69198,3.69055,14.9683,14.9581,14.9632,1
+3.97759,3.96881,15.1232,15.1147,15.119,0.94
+4.30223,4.29496,15.2605,15.3031,15.2818,0.81
+4.64897,4.65238,15.4009,15.4318,15.4163,0.73

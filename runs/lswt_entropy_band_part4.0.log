@@ -1,0 +1,2 @@
+B_int  4.00  grid 4.022  /grid 4.432   wmin 0.30/1.04 K  hi [0.206 0.088 0.054 0.027]  lo [-0.121 -0.273 -0.317 -0.352]  stable True/True
+B_int  4.50  grid 4.432  /polarised    wmin 1.13/1.71 K  hi [0.311 0.137 0.083 0.042]  lo [ 0.18  -0.033 -0.098 -0.15 ]  stable True/True

@@ -1,0 +1,10 @@
+2026-12-07 21:48:03 [start] mc/configs/stage2/s2_jpm0.10_thm4.9.json -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/stage2/s2_jpm0.10_thm4.9
+2026-12-07 21:48:05 [build] real lattice (4, 4, 3): N=576, zJ=6, zJ'=2, J=160.9 mK, J'=-16.1 mK, Theta_exch=-4.900 K, B_sat,cl=4.278 T, ewald={'alpha': 0.21110407430863415, 'n_k': 7234, 'n_shifts': 125, 'mode': 'accurate'}, sublattices={'phase_residual': 0.025636039265068522, 'layers_consistent': True, 'proper_colouring': True, 'stacking_consistent': True, 'Jp_bonds_off_sublattice': 0, 'n_Jp': 576, 'counts': [192, 192, 192]} (1.5 s)
+2026-12-07 21:48:09 [graph] captured HB/OR sweeps in 4.2 s
+2026-12-07 21:52:44 [equil] step 500 (0.549 s/sweep incl. 2 OR), elapsed 4.6 min, PT acc min/median 0.00/0.66
+2026-12-07 21:57:19 [start] mc/configs/stage2/s2_jpm0.10_thm4.9.json -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/stage2/s2_jpm0.10_thm4.9
+2026-12-07 21:57:20 [build] real lattice (4, 4, 3): N=576, zJ=6, zJ'=2, J=160.9 mK, J'=-16.1 mK, Theta_exch=-4.900 K, B_sat,cl=4.278 T, ewald={'alpha': 0.21110407430863415, 'n_k': 7234, 'n_shifts': 125, 'mode': 'accurate'}, sublattices={'phase_residual': 0.025636039265068522, 'layers_consistent': True, 'proper_colouring': True, 'stacking_consistent': True, 'Jp_bonds_off_sublattice': 0, 'n_Jp': 576, 'counts': [192, 192, 192]} (1.1 s)
+2026-12-07 21:57:20 [ckpt] resumed at phase=equil step=500 nmeas=0
+2026-12-07 21:57:24 [graph] captured HB/OR sweeps in 3.8 s
+2026-12-07 21:58:45 [measure] step 500 (0.162 s/sweep incl. 2 OR), elapsed 5.9 min, PT acc min/median 0.00/0.66
+2026-12-07 21:59:43 [measure] step 1000 (0.115 s/sweep incl. 2 OR), elapsed 6.9 min, PT acc min/median 0.00/0.66

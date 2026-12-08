@@ -1,0 +1,87 @@
+# Data and code: classical dipolar Monte Carlo of GdBO3
+
+Companion archive to
+
+> T. Rojas, *Dipolar interactions, sample shape and the classical cooling baseline of the S = 7/2 triangular-lattice
+> refrigerant GdBO3: a Monte Carlo study* (submitted to Journal of Superconductivity and Novel Magnetism).
+
+It holds:
+- the Monte Carlo engine and spin-wave code;
+- every simulation output behind the figures and tables of the paper and its supplement;
+- the digitised experimental curves of Lin *et al.* used for comparison;
+- the scripts that turn these into the numbers and figures of the paper.
+
+## Experimental data: read this first
+
+The experimental curves in `data/digitised/` are a **machine digitisation of published figures**. They are not the
+authors' raw data.
+
+- **Source:** W.-J. Lin *et al.*, *The Innovation* 7, 101254 (2026), https://doi.org/10.1016/j.xinn.2026.101254, and
+  its supplementary information.
+- **Licence:** both are published under CC BY 4.0. The digitised files are adapted from them under the same licence.
+  Cite Lin *et al.* when you use them.
+- **Provenance:** `data/digitised/README.md` documents the procedure. Each CSV header records:
+  - the source page and panel;
+  - the axis calibration of each digitisation pass;
+  - the residuals.
+  `data/digitised/check/` holds the verification overlays, and `data/digitised/scripts/` the extraction code.
+- **Source PDFs:** not included. The extraction scripts expect the two Lin PDFs under `refs/`; download them from the
+  DOI above.
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `mc/engine.py` | GPU Monte Carlo engine (PyTorch): heat bath, over-relaxation, parallel tempering, exact Ewald dipoles (tin-foil boundary) on the real C2/c Gd lattice; checkpointing. `python mc/engine.py run mc/configs/<cfg>.json --out runs/<tag>` |
+| `mc/analysis.py` | Entropy by thermodynamic integration from 60 K, susceptibility and heat-capacity estimators, demagnetising conversion |
+| `mc/lswt.py`, `mc/lswt_entropy.py`, `mc/lswt_entropy_band.py` | Linear spin waves about the T → 0 states; harmonic Bose entropy correction and its spin-7/2 outer bound |
+| `mc/lt_split_selected.py` | Luttinger–Tisza decomposition of the dipolar anisotropy at the selected point (in-plane vs interlayer bonds) |
+| `mc/stage2_make.py`, `mc/stage2_multi_make.py`, `mc/prod_make.py`, `mc/si_make.py` | Generate the run configurations (fit grid, production, supplementary runs) in `mc/configs/` |
+| `mc/stage2_score.py`, `mc/report_stage1.py` | Fit scoring (χ⊥, χ∥, T_N3) and the go/no-go gate |
+| `mc/shape_from_S1.py` | Demagnetising-factor bound from the crystal photograph (Lin SI Fig. S1) |
+| `mc/cutoff_vs_ewald.py`, `mc/validate_static.py` | Ewald validation and truncated-sum comparison |
+| `pilot/` | Pilot calculations, including `lt_hsat.py` and the other Luttinger–Tisza analyses, the kill-panel benchmarks (`pilot/killpanel/`) and the superposition-model zero-field splitting (`pilot/spm_zfs/`) |
+| `runs/<tag>/` | Outputs of every run: `results.npz`/`*.json` (observables per temperature and field), `n_final.npy` (final spin configurations), logs. Restart checkpoints are not included |
+| `runs/*.sh`, `runs/*.out` | Launch scripts and console logs, kept verbatim as records; they contain the original machine's paths |
+| `manuscript/scripts/results.py` | Computes every number quoted in the paper (`manuscript/numbers.json`) and draws Figs. 2–6 and the supplementary figures |
+| `manuscript/scripts/fig1_structure.py`, `fig2_fit.py`, `si_tables.py` | Fig. 1, Fig. 2, and the bodies of Supplementary Tables S8–S10 |
+| `manuscript/numbers.json` | All quoted numbers, as produced by `results.py` |
+| `manuscript/figures/` | The figures as published in the submitted version |
+
+Run tags:
+- `stage2*`: the 576-spin fit grid.
+- `prod576`: production at the selected point, J′/J = −0.10 and Θ_exch = −4.7 K.
+- `branch576`: up and down field sweeps.
+- `fss1296`, `fss2304`: finite-size runs.
+- `si_oxide`, `si_borate`: the two single-ion parameter sets.
+- `val_*`, `validation`: engine validation.
+
+## Reproducing the numbers and figures
+
+```bash
+pip install numpy scipy pandas matplotlib torch   # versions used: see below
+cd manuscript/scripts
+python results.py          # writes ../numbers.json and ../figures/*.pdf from runs/ and data/digitised/
+```
+
+- **Run location:** the scripts locate the archive root from their own path. Set `GDBO3_ROOT` to override it.
+- **Hardware:** `results.py` runs on a CPU in a few minutes. New Monte Carlo runs need a CUDA GPU; the paper's runs
+  used one NVIDIA RTX 3050 (8 GB).
+- **Reproducibility check:** the archive was tested by re-running `results.py` from this copy and comparing the
+  output with the published `numbers.json`.
+
+## Software versions
+
+Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1, pandas 3.0.5, Matplotlib 3.11.1, PyTorch 2.13.0 (CUDA 13.0).
+
+## Licences
+
+- **Code** (`*.py`, `*.sh`): MIT licence; see `LICENSE`.
+- **Simulation outputs and figures:** CC BY 4.0; see `LICENSE-DATA`.
+- **Digitised experimental curves** (`data/digitised/`): adapted from Lin *et al.* (2026), CC BY 4.0. Credit the
+  original authors.
+
+## Contact
+
+Tomas Rojas (ORCID 0000-0001-5745-4255), CICIMA and Sede de Occidente, Universidad de Costa Rica,
+tomas.rojas_s@ucr.ac.cr.

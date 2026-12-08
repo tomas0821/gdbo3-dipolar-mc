@@ -1,0 +1,6 @@
+site 4: n(<3.95 A)=6, n(4.3-4.6 A)=2, next shell 5.82 A
+J=175 mK J'=0 mK: LT min at q(frac conv)=[0.958 0.    0.5  ], lambda_min=-8.376 K (exch-only -6.419); lowest-mode polarisation a/b/c*=[0. 0. 1.]; block minima (x S^2, K): a=-6.531 b=-6.264 c*=-8.376
+J=161 mK J'=40 mK: LT min at q(frac conv)=[0.  0.  0.5], lambda_min=-7.376 K (exch-only -6.765); lowest-mode polarisation a/b/c*=[0. 0. 1.]; block minima (x S^2, K): a=-6.465 b=-6.461 c*=-7.375
+J=148 mK J'=79 mK: LT min at q(frac conv)=[ 0.958  0.    -0.   ], lambda_min=-7.868 K (exch-only -6.469); lowest-mode polarisation a/b/c*=[1. 0. 0.]; block minima (x S^2, K): a=-7.868 b=-6.055 c*=-7.323
+
+[exited with code 0]

@@ -1,0 +1,129 @@
+{
+ "config": {
+  "tag": "val_box443_pilot",
+  "_doc": "Box-commensurability check: identical to val_repro_real_pilot but in the 4x4x3 supercell (576 spins, 6 layers), where in-phase 3-sublattice stacking along J' is consistent (4x6x2 forces one stacking-fault plane, 144 of 576 J' bonds).",
+  "seed": 7,
+  "lattice": {
+   "kind": "real",
+   "cells": [
+    4,
+    4,
+    3
+   ]
+  },
+  "model": {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "dipolar": true,
+   "scaling": "SC",
+   "ewald": "pilot"
+  },
+  "sampler": {
+   "block": 96,
+   "n_or": 0,
+   "onsite": "ignore",
+   "graph": true
+  },
+  "schedule": {
+   "anneal": 1000,
+   "T_hot": 8.0,
+   "equil": 0,
+   "measure": 2000,
+   "meas_every": 2,
+   "block_meas": 50,
+   "checkpoint_every": 500
+  },
+  "replicas": [
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "lin": [
+      0.3,
+      2.6,
+      24
+     ]
+    },
+    "pt": false
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.4,
+     0.7
+    ],
+    "b": {
+     "lin": [
+      0.08,
+      0.7,
+      19
+     ]
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.4
+    ],
+    "b": {
+     "lin": [
+      0.08,
+      0.7,
+      19
+     ]
+    }
+   }
+  ]
+ },
+ "model": {
+  "N": 576,
+  "lattice": "real",
+  "cells": [
+   4,
+   4,
+   3
+  ],
+  "J_mK": 163.74269005847952,
+  "Jp_mK": -24.561403508771928,
+  "zJ": 6,
+  "zJp": 2,
+  "theta_exch": -4.9,
+  "scaling": "SC",
+  "Bsat_cl_T": 4.353443374479149,
+  "ewald": {
+   "alpha": 0.21110407430863415,
+   "n_k": 3358,
+   "n_shifts": 27,
+   "mode": "pilot"
+  },
+  "sublattice": {
+   "phase_residual": 0.025636039265068522,
+   "layers_consistent": true,
+   "proper_colouring": true,
+   "stacking_consistent": true,
+   "Jp_bonds_off_sublattice": 0,
+   "n_Jp": 576,
+   "counts": [
+    192,
+    192,
+    192
+   ]
+  },
+  "w2_per_spin": 145.39138467320652,
+  "V_A3": 32534.784300273142
+ },
+ "hash": "564298d56a86",
+ "Rn": 81,
+ "sweeps": {
+  "anneal": 1000,
+  "equil": 0,
+  "measure": 2000,
+  "n_or": 0
+ },
+ "elapsed_min": 2.9699687123298646,
+ "nmeas": 1000,
+ "graph": true
+}

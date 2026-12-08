@@ -1,0 +1,279 @@
+{
+ "FigS9": {
+  "curves": [
+   {
+    "curve": "FigS9_0p4K.csv",
+    "n_A": 115,
+    "n_B": 116,
+    "n_both": 115,
+    "max_pct_FS": 0.6625780564746561,
+    "rms_pct_FS": 0.10954664657948984,
+    "mean_A_minus_B_pct_FS": 0.0004836121054172236,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS9_0p6K.csv",
+    "n_A": 133,
+    "n_B": 133,
+    "n_both": 133,
+    "max_pct_FS": 0.6096895760755751,
+    "rms_pct_FS": 0.09994133509871825,
+    "mean_A_minus_B_pct_FS": -0.018271857555391412,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS9_0p8K.csv",
+    "n_A": 125,
+    "n_B": 132,
+    "n_both": 125,
+    "max_pct_FS": 1.0162679981732672,
+    "rms_pct_FS": 0.12274533809717031,
+    "mean_A_minus_B_pct_FS": 0.009045825346460276,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS9_1p0K.csv",
+    "n_A": 124,
+    "n_B": 127,
+    "n_both": 124,
+    "max_pct_FS": 1.5724353239635929,
+    "rms_pct_FS": 0.1992750465424239,
+    "mean_A_minus_B_pct_FS": 0.008204646808468262,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS9_1p4K.csv",
+    "n_A": 138,
+    "n_B": 138,
+    "n_both": 138,
+    "max_pct_FS": 0.9492334335847032,
+    "rms_pct_FS": 0.2017351633882361,
+    "mean_A_minus_B_pct_FS": -0.01858180728300154,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS9_1p8K.csv",
+    "n_A": 136,
+    "n_B": 140,
+    "n_both": 136,
+    "max_pct_FS": 1.8189721713650822,
+    "rms_pct_FS": 0.32757108816189373,
+    "mean_A_minus_B_pct_FS": 0.01575271386968761,
+    "flag_gt_3pct": false
+   }
+  ],
+  "D_native": 9.0,
+  "D_600": 27.0,
+  "full_scale": "7 muB/Gd"
+ },
+ "FigS10": {
+  "curves": [
+   {
+    "curve": "FigS10_S_0T.csv",
+    "n_A": 34,
+    "n_B": 34,
+    "n_both": 34,
+    "max_pct_FS": 0.4374435396479785,
+    "rms_pct_FS": 0.14644250500823475,
+    "mean_A_minus_B_pct_FS": -0.07425727193779837,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.017682278826508746
+   },
+   {
+    "curve": "FigS10_S_0p5T.csv",
+    "n_A": 27,
+    "n_B": 27,
+    "n_both": 27,
+    "max_pct_FS": 0.16631450370952666,
+    "rms_pct_FS": 0.09355892545641127,
+    "mean_A_minus_B_pct_FS": -0.011617699560095061,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.008176065384974507
+   },
+   {
+    "curve": "FigS10_S_1T.csv",
+    "n_A": 17,
+    "n_B": 17,
+    "n_both": 17,
+    "max_pct_FS": 0.156898223271382,
+    "rms_pct_FS": 0.06758498088312379,
+    "mean_A_minus_B_pct_FS": 0.0075895357365747115,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.0026913194119893014
+   },
+   {
+    "curve": "FigS10_S_1p5T.csv",
+    "n_A": 27,
+    "n_B": 26,
+    "n_both": 26,
+    "max_pct_FS": 0.16411479308262342,
+    "rms_pct_FS": 0.08219175036759012,
+    "mean_A_minus_B_pct_FS": -0.013327616054021295,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.012045774466522108
+   },
+   {
+    "curve": "FigS10_S_2T.csv",
+    "n_A": 32,
+    "n_B": 22,
+    "n_both": 22,
+    "max_pct_FS": 0.208934543952102,
+    "rms_pct_FS": 0.11286895604516245,
+    "mean_A_minus_B_pct_FS": -0.034630884476094186,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.012991425378714894
+   },
+   {
+    "curve": "FigS10_S_2p5T.csv",
+    "n_A": 25,
+    "n_B": 25,
+    "n_both": 25,
+    "max_pct_FS": 0.17699083446229835,
+    "rms_pct_FS": 0.09162254978235058,
+    "mean_A_minus_B_pct_FS": 0.024919603917540355,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.007336595393401257
+   },
+   {
+    "curve": "FigS10_S_3T.csv",
+    "n_A": 33,
+    "n_B": 33,
+    "n_both": 33,
+    "max_pct_FS": 0.2221953967175653,
+    "rms_pct_FS": 0.11101582960684009,
+    "mean_A_minus_B_pct_FS": -0.009051081164517145,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.007877104065286744
+   },
+   {
+    "curve": "FigS10_S_5T.csv",
+    "n_A": 31,
+    "n_B": 31,
+    "n_both": 31,
+    "max_pct_FS": 0.26906713811165356,
+    "rms_pct_FS": 0.1435882202687657,
+    "mean_A_minus_B_pct_FS": 0.05005900934474978,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.008903254319098108
+   },
+   {
+    "curve": "FigS10_S_7T.csv",
+    "n_A": 10,
+    "n_B": 10,
+    "n_both": 10,
+    "max_pct_FS": 0.1799400837784404,
+    "rms_pct_FS": 0.08994270556316286,
+    "mean_A_minus_B_pct_FS": -0.00012134325115277302,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.008570870844085476
+   },
+   {
+    "curve": "FigS10_S_9T.csv",
+    "n_A": 9,
+    "n_B": 9,
+    "n_both": 9,
+    "max_pct_FS": 0.1849913977769309,
+    "rms_pct_FS": 0.09437177462752358,
+    "mean_A_minus_B_pct_FS": 0.04533268048537256,
+    "flag_gt_3pct": false,
+    "max_dT_K": 0.005861384832429373
+   }
+  ],
+  "r_native": 4.738833362131453,
+  "r_600": 14.278083044633753,
+  "full_scale": "18 J/mol K"
+ },
+ "FigS12": {
+  "curves": [
+   {
+    "curve": "FigS12_dS_Bi0p5T.csv",
+    "n_A": 169,
+    "n_B": 180,
+    "n_both": 168,
+    "max_pct_FS": 0.7277498176753456,
+    "rms_pct_FS": 0.10578147078836907,
+    "mean_A_minus_B_pct_FS": 0.02179209753797285,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS12_dS_Bi1T.csv",
+    "n_A": 180,
+    "n_B": 189,
+    "n_both": 179,
+    "max_pct_FS": 0.46082836190129906,
+    "rms_pct_FS": 0.15314266282165,
+    "mean_A_minus_B_pct_FS": 0.07162681452634637,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS12_dS_Bi2T.csv",
+    "n_A": 186,
+    "n_B": 187,
+    "n_both": 186,
+    "max_pct_FS": 0.2893355561009618,
+    "rms_pct_FS": 0.07910469914567547,
+    "mean_A_minus_B_pct_FS": 0.04692281541559315,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS12_dS_Bi3T.csv",
+    "n_A": 189,
+    "n_B": 189,
+    "n_both": 188,
+    "max_pct_FS": 0.19707872939301643,
+    "rms_pct_FS": 0.04871041691104563,
+    "mean_A_minus_B_pct_FS": 0.030826256491283035,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS12_dS_Bi5T.csv",
+    "n_A": 194,
+    "n_B": 194,
+    "n_both": 194,
+    "max_pct_FS": 0.2819049697126145,
+    "rms_pct_FS": 0.059223290164086596,
+    "mean_A_minus_B_pct_FS": 0.010704002967978868,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS12_dS_Bi7T.csv",
+    "n_A": 180,
+    "n_B": 182,
+    "n_both": 170,
+    "max_pct_FS": 1.1671526237054113,
+    "rms_pct_FS": 0.11541987743694142,
+    "mean_A_minus_B_pct_FS": -0.003792754864784397,
+    "flag_gt_3pct": false
+   },
+   {
+    "curve": "FigS12_dS_Bi9T.csv",
+    "n_A": 173,
+    "n_B": 173,
+    "n_both": 172,
+    "max_pct_FS": 0.26176860077641234,
+    "rms_pct_FS": 0.07398549535946113,
+    "mean_A_minus_B_pct_FS": -0.011069704170877081,
+    "flag_gt_3pct": false
+   }
+  ],
+  "D_native": [
+   7.0,
+   6.0,
+   7.0,
+   7.0,
+   7.0,
+   7.0,
+   7.0
+  ],
+  "D_600": [
+   22.0,
+   19.0,
+   22.0,
+   22.0,
+   22.0,
+   23.0,
+   22.0
+  ],
+  "full_scale": "15 J/mol K (axis -1 to 15)"
+ }
+}

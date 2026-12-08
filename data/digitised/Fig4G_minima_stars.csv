@@ -1,0 +1,16 @@
+# Source: refs/Lin2026_Innovation_VoR_CC-BY.pdf, PDF page 6, Figure 4G: the three dark-red five-pointed stars.
+# Adapted from [Lin 2026], CC BY 4.0. Machine digitisation.
+# Printed annotations: '50 mK' + 'Bc3^1' below the lower-left star; '52 mK' + 'Bc3^2' below the lower-right star;
+#   dashed arrows run from the top star to the two lower stars. Text: 'two minima appear, indicated by red star
+#   markers in Figure 4G'.
+# Pass A = centroid of the 10 vertices of the vector star; pass B = centroid of the dark-red pixel blob (600 dpi).
+# Pass A calibration (PDF pt): x [pt]: 64.583pt->3; 97.385pt->3.5; 130.185pt->4; 162.987pt->4.5; 195.788pt->5 (max tick residual 6.11e-06 data units) | y [pt]: 434.042pt->0.03; 413.606pt->0.06; 393.168pt->0.09; 372.732pt->0.12; 352.296pt->0.15; 331.860pt->0.18 (max tick residual 1.07e-06 data units)
+# Pass B calibration (600 dpi px): x [px@600dpi]: 204.500px->3; 478.000px->3.5; 751.500px->4; 1024.500px->4.5; 1298.000px->5 (max tick residual 3.66e-04 data units) | y [px@600dpi]: 908.500px->0.03; 738.500px->0.06; 567.500px->0.09; 397.500px->0.12; 227.500px->0.15; 57.000px->0.18 (max tick residual 7.05e-05 data units)
+# label column: 1 = lower-left, 2 = lower-right, 3 = top.
+# star 1: '50 mK' / 'Bc3^1' (lower-left star)
+# star 2: '52 mK' / 'Bc3^2' (lower-right star)
+# star 3: unlabelled star (origin of both dashed arrows, top curve)
+star,B_T_passA,B_T_passB,B_T_mean,T_K_passA,T_K_passB,T_K_mean
+1,3.8521,3.8524,3.8522,0.049526,0.0495,0.049513
+2,4.3166,4.3168,4.3167,0.052965,0.052988,0.052977
+3,3.8675,3.8678,3.8676,0.15871,0.15873,0.15872

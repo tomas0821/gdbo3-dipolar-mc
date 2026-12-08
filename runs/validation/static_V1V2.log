@@ -1,0 +1,25 @@
+== V1: engine W vs pilot W
+N=576, coordination J: {np.int64(6)}, J': {np.int64(2)}
+Ewald: alpha=0.290/A, nk=8318
+  real_pilot.py  ewald=pilot   : J=163.74 (pilot 163.74) mK, max|dW|=2.97e-12 K (max|W|=3.313), rms dW=2.67e-14, onsite-block max|dW|=4.90e-15, ewald={'alpha': 0.28954634292627945, 'n_k': 8318, 'n_shifts': 27, 'mode': 'pilot'}
+  real_pilot.py  ewald=accurate: J=163.74 (pilot 163.74) mK, max|dW|=1.15e-05 K (max|W|=3.313), rms dW=4.11e-07, onsite-block max|dW|=1.15e-05, ewald={'alpha': 0.3141851031126148, 'n_k': 23984, 'n_shifts': 125, 'mode': 'accurate'}
+Ewald: alpha=0.314/A, nk=9090
+  dip_pilot.py   ewald=pilot   : J=169.70 (pilot 169.70) mK, max|dW|=1.60e-14 K (max|W|=3.380), rms dW=2.13e-16, onsite-block max|dW|=9.12e-15, ewald={'alpha': 0.31418312387791736, 'n_k': 9090, 'n_shifts': 27, 'mode': 'pilot'}
+  dip_pilot.py   ewald=accurate: J=169.70 (pilot 169.70) mK, max|dW|=9.75e-05 K (max|W|=3.380), rms dW=3.56e-06, onsite-block max|dW|=9.75e-05, ewald={'alpha': 0.31418312387791736, 'n_k': 24018, 'n_shifts': 125, 'mode': 'accurate'}
+  [V1: 8.7 s]
+== V2: Ewald (tin-foil) vs direct Lorentz-sphere sum, real C2/c lattice 4x6x2 (576 spins)
+  direct rows for R = 60..240 A in 4.2 s
+Traceback (most recent call last):
+  File "/home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/mc/validate_static.py", line 191, in <module>
+    t0 = time.time(); globals()[t](); print(f'  [{t}: {time.time()-t0:.1f} s]', flush=True)
+                      ^^^^^^^^^^^^^^
+  File "/home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/mc/validate_static.py", line 104, in V2
+    full = [E.expand_rows(lat, rows[:, q], T).reshape(3 * lat.N, 3 * lat.N) for q in range(len(Rlist))]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/mc/validate_static.py", line 104, in <listcomp>
+    full = [E.expand_rows(lat, rows[:, q], T).reshape(3 * lat.N, 3 * lat.N) for q in range(len(Rlist))]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/mc/engine.py", line 251, in expand_rows
+    full[i] = r[:, T[i], :] if r.ndim == 3 else r[T[i]]
+              ~^^^^^^^^^^^^
+IndexError: index 3 is out of bounds for axis 1 with size 3

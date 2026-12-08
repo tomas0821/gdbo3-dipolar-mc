@@ -1,0 +1,90 @@
+{
+ "tag": "s2_jpm0.10_thm4.9",
+ "_doc": "Stage-2 fit-grid point (plan \u00a74). Score uses chi_perp(T) 2-40 K (with N, free scale) and T_N3 only; T->0 edges and 2 K M(B) are predictions.",
+ "seed": 1001,
+ "lattice": {
+  "kind": "real",
+  "cells": [
+   4,
+   4,
+   3
+  ]
+ },
+ "model": {
+  "theta_exch": -4.9,
+  "jp_over_j": -0.1,
+  "dipolar": true,
+  "scaling": "SC",
+  "ewald": "accurate"
+ },
+ "sampler": {
+  "block": 96,
+  "n_or": 2,
+  "onsite": "mh",
+  "graph": true
+ },
+ "schedule": {
+  "anneal": 400,
+  "T_hot": 8.0,
+  "equil": 800,
+  "measure": 2000,
+  "meas_every": 2,
+  "pt_every": 5,
+  "block_meas": 100,
+  "checkpoint_every": 500
+ },
+ "replicas": [
+  {
+   "kind": "tladder",
+   "B": 0.0,
+   "axis": "c",
+   "T": {
+    "geom": [
+     1.8,
+     45.0,
+     24
+    ]
+   },
+   "pt": true,
+   "copies": 4
+  },
+  {
+   "kind": "tladder",
+   "B": 0.0,
+   "axis": "c",
+   "T": {
+    "dlnT": [
+     0.9,
+     3.0,
+     0.025
+    ],
+    "list": [
+     3.4,
+     4.0,
+     4.8,
+     5.8,
+     7.0,
+     8.5,
+     10.3
+    ]
+   },
+   "pt": true,
+   "copies": 2
+  },
+  {
+   "kind": "grid",
+   "axis": "c",
+   "T": [
+    0.05
+   ],
+   "b": {
+    "lin": [
+     0.04,
+     0.9,
+     44
+    ]
+   },
+   "copies": 2
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+chosen: -0.1 -4.7 -0.1 -4.9 -0.05 -5.1
+prod576 52 groups
+branch576 6 groups
+fss1296 9 groups
+fss2304 1 groups

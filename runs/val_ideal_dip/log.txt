@@ -1,0 +1,10 @@
+2026-12-07 21:02:49 [start] mc/configs/val_ideal_dip.json -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/val_ideal_dip
+2026-12-07 21:02:51 [build] ideal lattice (12, 12, 4): N=576, zJ=6, zJ'=2, J=169.7 mK, J'=-42.4 mK, Theta_exch=-4.900 K, B_sat,cl=4.512 T, ewald={'alpha': 0.31418312387791736, 'n_k': 9090, 'n_shifts': 27, 'mode': 'pilot'}, sublattices={'phase_residual': 6.661338147750939e-15, 'layers_consistent': True, 'proper_colouring': True, 'stacking_consistent': True, 'Jp_bonds_off_sublattice': 0, 'n_Jp': 576, 'counts': [192, 192, 192]} (2.5 s)
+2026-12-07 21:02:56 [graph] captured HB/OR sweeps in 4.7 s
+2026-12-07 21:03:29 [anneal] step 500 (0.065 s/sweep incl. 0 OR), elapsed 0.5 min, PT acc min/median nan/nan
+2026-12-07 21:04:11 [anneal] step 1000 (0.084 s/sweep incl. 0 OR), elapsed 1.2 min, PT acc min/median nan/nan
+2026-12-07 21:04:57 [measure] step 500 (0.092 s/sweep incl. 0 OR), elapsed 2.0 min, PT acc min/median nan/nan
+2026-12-07 21:05:41 [measure] step 1000 (0.089 s/sweep incl. 0 OR), elapsed 2.7 min, PT acc min/median nan/nan
+2026-12-07 21:06:25 [measure] step 1500 (0.089 s/sweep incl. 0 OR), elapsed 3.5 min, PT acc min/median nan/nan
+2026-12-07 21:07:10 [measure] step 2000 (0.089 s/sweep incl. 0 OR), elapsed 4.2 min, PT acc min/median nan/nan
+2026-12-07 21:07:10 [done] 65 replicas, 1000 measurements, 4.2 min -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/val_ideal_dip

@@ -1,0 +1,113 @@
+{
+ "config": {
+  "tag": "val_ideal_dip",
+  "_doc": "Idealised-lattice limit: reproduce pilot/dip_pilot_Jp-0.25_dipolar.log (12x12x4 AA-stacked TL, a=3.83 A, dz=4.456 A) with the engine.",
+  "seed": 7,
+  "lattice": {
+   "kind": "ideal",
+   "L": 12,
+   "Lz": 4
+  },
+  "model": {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.25,
+   "dipolar": true,
+   "scaling": "SC",
+   "ewald": "pilot"
+  },
+  "sampler": {
+   "block": 96,
+   "n_or": 0,
+   "onsite": "ignore",
+   "graph": true
+  },
+  "schedule": {
+   "anneal": 1000,
+   "T_hot": 8.0,
+   "equil": 0,
+   "measure": 2000,
+   "meas_every": 2,
+   "block_meas": 50,
+   "checkpoint_every": 500
+  },
+  "replicas": [
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      0.25,
+      3.0,
+      14
+     ]
+    },
+    "pt": false
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.35,
+     0.5,
+     0.7
+    ],
+    "b": {
+     "lin": [
+      0.1,
+      0.62,
+      17
+     ]
+    }
+   }
+  ]
+ },
+ "model": {
+  "N": 576,
+  "lattice": "ideal",
+  "cells": [
+   12,
+   12,
+   4
+  ],
+  "J_mK": 169.69696969696972,
+  "Jp_mK": -42.42424242424243,
+  "zJ": 6,
+  "zJp": 2,
+  "theta_exch": -4.9,
+  "scaling": "SC",
+  "Bsat_cl_T": 4.5117504062783915,
+  "ewald": {
+   "alpha": 0.31418312387791736,
+   "n_k": 9090,
+   "n_shifts": 27,
+   "mode": "pilot"
+  },
+  "sublattice": {
+   "phase_residual": 6.661338147750939e-15,
+   "layers_consistent": true,
+   "proper_colouring": true,
+   "stacking_consistent": true,
+   "Jp_bonds_off_sublattice": 0,
+   "n_Jp": 576,
+   "counts": [
+    192,
+    192,
+    192
+   ]
+  },
+  "w2_per_spin": 155.7801934176807,
+  "V_A3": 32605.873944811658
+ },
+ "hash": "b7486353319c",
+ "Rn": 65,
+ "sweeps": {
+  "anneal": 1000,
+  "equil": 0,
+  "measure": 2000,
+  "n_or": 0
+ },
+ "elapsed_min": 4.222283168633779,
+ "nmeas": 1000,
+ "graph": true
+}

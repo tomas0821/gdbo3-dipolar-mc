@@ -1,0 +1,11 @@
+{"tag": "val_ideal_dip",
+ "_doc": "Idealised-lattice limit: reproduce pilot/dip_pilot_Jp-0.25_dipolar.log (12x12x4 AA-stacked TL, a=3.83 A, dz=4.456 A) with the engine.",
+ "seed": 7,
+ "lattice": {"kind": "ideal", "L": 12, "Lz": 4},
+ "model": {"theta_exch": -4.9, "jp_over_j": -0.25, "dipolar": true, "scaling": "SC", "ewald": "pilot"},
+ "sampler": {"block": 96, "n_or": 0, "onsite": "ignore", "graph": true},
+ "schedule": {"anneal": 1000, "T_hot": 8.0, "equil": 0, "measure": 2000, "meas_every": 2, "block_meas": 50, "checkpoint_every": 500},
+ "replicas": [
+  {"kind": "tladder", "B": 0.0, "axis": "c", "T": {"geom": [0.25, 3.0, 14]}, "pt": false},
+  {"kind": "grid", "axis": "c", "T": [0.35, 0.5, 0.7], "b": {"lin": [0.10, 0.62, 17]}}
+ ]}

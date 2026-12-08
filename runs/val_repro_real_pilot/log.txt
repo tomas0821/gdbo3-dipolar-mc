@@ -1,0 +1,11 @@
+2026-12-07 21:03:12 [start] mc/configs/val_repro_real_pilot.json -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/val_repro_real_pilot
+2026-12-07 21:03:14 [build] real lattice (4, 6, 2): N=576, zJ=6, zJ'=2, J=163.7 mK, J'=-24.6 mK, Theta_exch=-4.900 K, B_sat,cl=4.353 T, ewald={'alpha': 0.28954634292627945, 'n_k': 8318, 'n_shifts': 27, 'mode': 'pilot'}, sublattices={'phase_residual': 0.025636039265066524, 'layers_consistent': True, 'proper_colouring': True, 'stacking_consistent': False, 'Jp_bonds_off_sublattice': 144, 'n_Jp': 576, 'counts': [192, 192, 192]} (2.4 s)
+2026-12-07 21:03:15 [warn] in-phase 3-sublattice stacking is frustrated by this box (144 of 576 J' bonds off-sublattice): use n_c = multiple of 3; O_z/O_xy coherent are ill-defined here, use the layer-incoherent Ozl/Oxyl
+2026-12-07 21:03:22 [graph] captured HB/OR sweeps in 7.3 s
+2026-12-07 21:04:04 [anneal] step 500 (0.084 s/sweep incl. 0 OR), elapsed 0.6 min, PT acc min/median nan/nan
+2026-12-07 21:04:45 [anneal] step 1000 (0.082 s/sweep incl. 0 OR), elapsed 1.3 min, PT acc min/median nan/nan
+2026-12-07 21:05:30 [measure] step 500 (0.089 s/sweep incl. 0 OR), elapsed 2.1 min, PT acc min/median nan/nan
+2026-12-07 21:06:14 [measure] step 1000 (0.088 s/sweep incl. 0 OR), elapsed 2.9 min, PT acc min/median nan/nan
+2026-12-07 21:06:59 [measure] step 1500 (0.089 s/sweep incl. 0 OR), elapsed 3.6 min, PT acc min/median nan/nan
+2026-12-07 21:07:33 [measure] step 2000 (0.069 s/sweep incl. 0 OR), elapsed 4.2 min, PT acc min/median nan/nan
+2026-12-07 21:07:33 [done] 81 replicas, 1000 measurements, 4.2 min -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/val_repro_real_pilot

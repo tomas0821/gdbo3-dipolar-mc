@@ -1,0 +1,32 @@
+{
+  "upload_type": "dataset",
+  "title": "Data and code for: Dipolar interactions, sample shape and the classical cooling baseline of the S = 7/2 triangular-lattice refrigerant GdBO3: a Monte Carlo study",
+  "creators": [
+    {
+      "name": "Rojas, Tomas",
+      "affiliation": "Universidad de Costa Rica (CICIMA; Sede de Occidente)",
+      "orcid": "0000-0001-5745-4255"
+    }
+  ],
+  "description": "Monte Carlo engine (GPU, exact Ewald dipoles on the real C2/c lattice), spin-wave code, all simulation outputs, digitised comparison curves (adapted from Lin et al., The Innovation 7, 101254 (2026), CC BY 4.0) and the analysis scripts that produce every number and figure of the paper. See README.md.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "GdBO3",
+    "triangular antiferromagnet",
+    "dipolar interaction",
+    "Monte Carlo",
+    "Ewald summation",
+    "magnetocaloric effect",
+    "adiabatic demagnetization",
+    "demagnetizing factor"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.xinn.2026.101254",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "version": "1.0"
+}

@@ -1,0 +1,40 @@
+# Source: refs/Lin2026_Innovation_VoR_CC-BY.pdf (Lin et al., The Innovation 7, 101254 (2026), CC BY 4.0),
+#   PDF page 4 (printed p. 3), Figure 2D (magnetic phase diagram). Adapted from [Lin 2026], CC BY 4.0. Machine digitisation.
+# Axis labels as printed: x 'B (T)'; y 'T (K)'. Panel label 'B_perp'. Legend: white star ': Cp/T'; red star ': d2Cp/dT2'; yellow circle ': M (B,T)'; dark triangle ': dT/dB_min(B)'. Printed region labels I, II, III, IV and critical fields Bc1, Bc2, Bc3 (red dotted lines). The Cp/T colour contour is NOT digitised.
+# Rows: the white five-pointed stars (Cp/T peak positions; text: 'the characteristic peaks observed in the Cp(T,B)/T curves are highlighted with white five-pointed stars'), sorted by B then T.
+# Pass A = vector star centre (mean of the 10 star vertices) from page.get_drawings(); calibration from the overlay layer's tick polygons.
+# Pass B = 600-dpi raster; pure-white blobs (min RGB >= 250) in the plot area, centre = blob centroid; paired to pass-A stars within 4 px. Pass-B cells empty where the star is partly covered (blob area < 80% of the median star; e.g. stars sitting on the y axis at B = 0 or overlapping a triangle/circle) - see column partly_covered_B.
+# Pass A calibration (PDF pt): x B(T) [pt]: 464.330pt->0; 485.704pt->1; 507.080pt->2; 528.480pt->3; 549.855pt->4; 571.229pt->5 (max tick residual 4.57e-04 data units) | y T(K) [pt]: 145.985pt->0; 111.925pt->1; 94.872pt->1.5; 77.842pt->2; 137.459pt->0.25; 120.428pt->0.75; 103.398pt->1.25; 86.369pt->1.75; 69.338pt->2.25 (max tick residual 2.95e-04 data units)
+# Pass B calibration (600 dpi px): x B(T) [px@600dpi]: 202.500px->0; 381.000px->1; 559.500px->2; 737.500px->3; 915.500px->4; 1093.500px->5 (max tick residual 1.92e-03 data units) | y T(K) [px@600dpi]: 841.000px->0; 557.500px->1; 415.500px->1.5; 273.500px->2; 770.000px->0.25; 628.000px->0.75; 486.500px->1.25; 344.500px->1.75; 202.500px->2.25 (max tick residual 7.75e-04 data units)
+# Two stars sit on the B = 0 axis (T ~ 0.51 K and ~ 1.93 K); they are drawn on top of the axis line and are fully visible. A black star path of the same size lies under the B = 0, T ~ 0.51 K white star (not a legend symbol; not written as a data row).
+# No star is merged or dropped: all 29 white stars inside the plot area are listed (legend star excluded).
+B_T_passA,T_K_passA,B_T_passB,T_K_passB,B_T_mean,T_K_mean,partly_covered_B
+-0.0080739,0.50682,-0.0072343,0.50823,-0.0076541,0.50752,0
+-0.0057285,1.9299,-0.0078697,1.9309,-0.0067991,1.9304,0
+0.099733,0.76445,0.10101,0.76521,0.10037,0.76483,0
+0.29539,0.63209,0.2959,0.63186,0.29564,0.63198,0
+0.40585,1.9971,0.40619,1.9991,0.40602,1.9981,0
+0.49588,0.54698,0.49642,0.54728,0.49615,0.54713,0
+0.69698,0.42245,0.70246,0.42318,0.69972,0.42282,0
+0.79872,0.31395,0.79851,0.3145,0.79861,0.31422,0
+0.99374,0.18294,0.99455,0.18376,0.99414,0.18335,0
+1.0079,2.0882,1.0088,2.0907,1.0084,2.0894,0
+1.0992,0.11389,1.0994,0.11304,1.0993,0.11346,0
+1.6016,1.9469,1.6015,1.9478,1.6015,1.9473,0
+1.8046,1.8365,1.8089,1.8373,1.8067,1.8369,0
+2.0002,1.7056,2.0009,1.7066,2.0006,1.7061,0
+2.1953,1.5939,2.1955,1.5953,2.1954,1.5946,0
+2.3007,1.4886,2.3016,1.4892,2.3012,1.4889,0
+2.3909,1.3779,2.3922,1.3791,2.3916,1.3785,0
+2.3934,1.0499,2.3934,1.0509,2.3934,1.0504,0
+2.4945,1.2637,2.4964,1.2651,2.4955,1.2644,0
+2.4973,1.1559,2.4983,1.157,2.4978,1.1565,0
+2.5962,1.041,2.5989,1.0425,2.5976,1.0417,0
+2.6023,0.94065,2.6034,0.94132,2.6029,0.94098,0
+2.6973,0.83387,,,2.6973,0.83387,1
+2.7991,0.72354,2.7995,0.72452,2.7993,0.72403,0
+2.8928,0.61787,2.8934,0.61883,2.8931,0.61835,0
+2.9983,0.52677,2.9986,0.52703,2.9985,0.5269,0
+3.2798,0.41079,3.2801,0.41085,3.2799,0.41082,0
+3.6012,0.3032,3.602,0.30356,3.6016,0.30338,0
+3.8102,0.20636,3.8111,0.2062,3.8107,0.20628,0

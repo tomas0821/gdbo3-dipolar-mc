@@ -1,0 +1,4 @@
+N=576, coordination J: {np.int64(6)}, J': {np.int64(2)}
+Ewald: alpha=0.290/A, nk=8318
+BUILD N=576: 1.9 s, GPU peak 0.24 GB, host maxRSS 0.95 GB
+240 replicas, 500+500 sweeps: 536 s

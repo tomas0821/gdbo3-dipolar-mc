@@ -1,0 +1,9 @@
+site 0: n(<3.95 A)=6, n(4.3-4.6 A)=2, next shell 5.83 A
+site 4: n(<3.95 A)=6, n(4.3-4.6 A)=2, next shell 5.82 A
+
+6J+2J' = 1047.6 mK from Theta_exch=-5.5 K
+J'/J=0.00 (J=175 mK, J'=0 mK): B_sat,int exch-only=4.09 T [analytic 4.09] | with dipoles: B||c*(perp)=3.99 T, B||a=3.89 T, B||b=3.89 T
+J'/J=0.25 (J=161 mK, J'=40 mK): B_sat,int exch-only=4.19 T [analytic 4.20] | with dipoles: B||c*(perp)=4.10 T, B||a=3.67 T, B||b=3.68 T
+J'/J=0.53 (J=148 mK, J'=79 mK): B_sat,int exch-only=4.28 T [analytic 4.30] | with dipoles: B||c*(perp)=4.22 T, B||a=3.77 T, B||b=3.77 T
+
+[exited with code 0]

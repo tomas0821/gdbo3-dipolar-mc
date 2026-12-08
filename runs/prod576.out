@@ -1,0 +1,13 @@
+2026-12-07 22:36:20 [start] mc/configs/prod/prod576.json -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/prod576
+2026-12-07 22:36:22 [build] multi-model base: real (4, 4, 3) N=576, ewald={'alpha': 0.21110407430863415, 'n_k': 7234, 'n_shifts': 125, 'mode': 'accurate'}, 3 exchange matrices, sublattices={'phase_residual': 0.025636039265068522, 'layers_consistent': True, 'proper_colouring': True, 'stacking_consistent': True, 'Jp_bonds_off_sublattice': 0, 'n_Jp': 576, 'counts': [192, 192, 192]} (2.3 s)
+2026-12-07 22:36:28 [build] 52 groups, 4792 replicas; J/J' (mK) per group: 154.4/-15.4, 154.4/-15.4, 154.4/-15.4, 154.4/-15.4, 154.4/-15.4, 154.4/-15.4 ...
+2026-12-07 22:36:35 [graph] captured HB/OR sweeps in 5.7 s
+2026-12-07 22:42:14 [equil] step 500 (0.678 s/sweep incl. 2 OR), elapsed 5.7 min, PT acc min/median 0.00/0.54
+2026-12-07 22:47:25 [measure] step 500 (0.623 s/sweep incl. 2 OR), elapsed 10.8 min, PT acc min/median 0.00/0.53
+2026-12-07 22:50:39 [measure] step 1000 (0.388 s/sweep incl. 2 OR), elapsed 14.1 min, PT acc min/median 0.00/0.53
+2026-12-07 22:53:53 [measure] step 1500 (0.388 s/sweep incl. 2 OR), elapsed 17.3 min, PT acc min/median 0.00/0.53
+2026-12-07 22:57:08 [measure] step 2000 (0.390 s/sweep incl. 2 OR), elapsed 20.6 min, PT acc min/median 0.00/0.53
+2026-12-07 23:00:23 [measure] step 2500 (0.390 s/sweep incl. 2 OR), elapsed 23.8 min, PT acc min/median 0.00/0.53
+2026-12-07 23:03:39 [measure] step 3000 (0.391 s/sweep incl. 2 OR), elapsed 27.0 min, PT acc min/median 0.00/0.53
+2026-12-07 23:03:40 [done] 4792 replicas, 1500 measurements, 27.1 min -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/prod576
+2026-12-07 23:03:40 [split] per-point result dirs written to pts/

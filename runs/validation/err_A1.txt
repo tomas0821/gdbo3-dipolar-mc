@@ -1,0 +1,4 @@
+/home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/mc/engine.py:729: RuntimeWarning: All-NaN slice encountered
+  f" PT acc min/median {np.nanmin(ptm) if len(ptm) else float('nan'):.2f}/"
+/home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/mc/engine.py:730: RuntimeWarning: All-NaN slice encountered
+  f"{np.nanmedian(ptm) if len(ptm) else float('nan'):.2f}")

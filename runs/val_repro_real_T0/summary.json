@@ -1,0 +1,126 @@
+{
+ "config": {
+  "tag": "val_repro_real_T0",
+  "_doc": "Reproduce pilot/real_T0_Jp-0.15.log (C34) with the engine: same lattice (4x6x2), Ewald k set, onsite-ignore sampler, replicas and schedule.",
+  "seed": 7,
+  "lattice": {
+   "kind": "real",
+   "cells": [
+    4,
+    6,
+    2
+   ]
+  },
+  "model": {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "dipolar": true,
+   "scaling": "SC",
+   "ewald": "pilot"
+  },
+  "sampler": {
+   "block": 96,
+   "n_or": 0,
+   "onsite": "ignore",
+   "graph": true
+  },
+  "schedule": {
+   "anneal": 1000,
+   "T_hot": 8.0,
+   "equil": 0,
+   "measure": 2000,
+   "meas_every": 2,
+   "block_meas": 50,
+   "checkpoint_every": 500
+  },
+  "replicas": [
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": [
+     0.05,
+     0.1
+    ],
+    "pt": false
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05,
+     0.15
+    ],
+    "b": {
+     "lin": [
+      0.08,
+      0.8,
+      25
+     ]
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.08,
+      0.8,
+      25
+     ]
+    }
+   }
+  ]
+ },
+ "model": {
+  "N": 576,
+  "lattice": "real",
+  "cells": [
+   4,
+   6,
+   2
+  ],
+  "J_mK": 163.74269005847952,
+  "Jp_mK": -24.561403508771928,
+  "zJ": 6,
+  "zJp": 2,
+  "theta_exch": -4.9,
+  "scaling": "SC",
+  "Bsat_cl_T": 4.353443374479149,
+  "ewald": {
+   "alpha": 0.28954634292627945,
+   "n_k": 8318,
+   "n_shifts": 27,
+   "mode": "pilot"
+  },
+  "sublattice": {
+   "phase_residual": 0.025636039265066524,
+   "layers_consistent": true,
+   "proper_colouring": true,
+   "stacking_consistent": false,
+   "Jp_bonds_off_sublattice": 144,
+   "n_Jp": 576,
+   "counts": [
+    192,
+    192,
+    192
+   ]
+  },
+  "w2_per_spin": 145.31891465967544,
+  "V_A3": 32534.784300273142
+ },
+ "hash": "8dca2ccf63f0",
+ "Rn": 77,
+ "sweeps": {
+  "anneal": 1000,
+  "equil": 0,
+  "measure": 2000,
+  "n_or": 0
+ },
+ "elapsed_min": 3.655752102533976,
+ "nmeas": 1000,
+ "graph": true
+}

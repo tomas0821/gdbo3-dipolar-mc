@@ -1,0 +1,11 @@
+B_int  0.00  grid 0.164  /grid 0.164   wmin 0.21/0.18 K  hi [0.186 0.076 0.045 0.022]  lo [0.277 0.186 0.161 0.143]  stable True/True
+B_int  0.25  grid 0.246  /grid 0.246   wmin 0.25/0.22 K  hi [0.198 0.081 0.048 0.024]  lo [0.287 0.19  0.163 0.143]  stable True/True
+B_int  0.50  grid 0.492  /grid 0.492   wmin 0.19/0.15 K  hi [0.211 0.087 0.052 0.025]  lo [0.312 0.208 0.179 0.157]  stable True/True
+B_int  0.75  grid 0.739  /grid 0.821   wmin 0.06/0.14 K  hi [0.223 0.093 0.056 0.027]  lo [0.217 0.106 0.076 0.053]  stable True/True
+B_int  1.00  grid 0.985  /grid 1.149   wmin 0.36/0.48 K  hi [0.233 0.095 0.057 0.028]  lo [0.247 0.129 0.098 0.074]  stable True/True
+B_int  1.25  grid 1.231  /grid 1.395   wmin 0.68/0.76 K  hi [0.247 0.101 0.06  0.029]  lo [0.281 0.155 0.121 0.095]  stable True/True
+B_int  1.50  grid 1.559  /grid 1.642   wmin 0.94/0.93 K  hi [0.264 0.108 0.065 0.032]  lo [0.318 0.181 0.143 0.115]  stable True/True
+B_int  1.75  grid 1.724  /grid 1.970   wmin 1.06/0.84 K  hi [0.285 0.119 0.071 0.035]  lo [0.363 0.214 0.172 0.14 ]  stable True/True
+B_int  2.00  grid 1.970  /grid 2.216   wmin 0.94/0.53 K  hi [0.31  0.132 0.08  0.039]  lo [0.423 0.261 0.213 0.177]  stable True/True
+B_int  2.25  grid 2.216  /grid 2.544   wmin 0.62/0.21 K  hi [0.338 0.148 0.09  0.045]  lo [0.643 0.548 0.523 0.504]  stable True/True
+B_int  2.50  grid 2.544  /grid 2.791   wmin 0.24/0.20 K  hi [0.193 0.078 0.046 0.023]  lo [0.277 0.18  0.154 0.135]  stable True/True

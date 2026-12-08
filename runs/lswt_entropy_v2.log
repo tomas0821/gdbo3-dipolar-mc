@@ -1,0 +1,24 @@
+B_int  0.00  grid 0.164     m 0.108  w_min 0.206 K  stable True  dS(1 K) +0.156  dS(0.5 K) +0.443
+B_int  0.25  grid 0.246     m 0.183  w_min 0.252 K  stable True  dS(1 K) +0.167  dS(0.5 K) +0.465
+B_int  0.50  grid 0.492     m 0.258  w_min 0.189 K  stable True  dS(1 K) +0.177  dS(0.5 K) +0.487
+B_int  0.75  grid 0.739     m 0.329  w_min 0.056 K  stable True  dS(1 K) +0.188  dS(0.5 K) +0.507
+B_int  1.00  grid 0.985     m 0.333  w_min 0.363 K  stable True  dS(1 K) +0.196  dS(0.5 K) +0.540
+B_int  1.25  grid 1.231     m 0.333  w_min 0.682 K  stable True  dS(1 K) +0.207  dS(0.5 K) +0.575
+B_int  1.50  grid 1.559     m 0.333  w_min 0.944 K  stable True  dS(1 K) +0.222  dS(0.5 K) +0.610
+B_int  1.75  grid 1.724     m 0.333  w_min 1.065 K  stable True  dS(1 K) +0.241  dS(0.5 K) +0.643
+B_int  2.00  grid 1.970     m 0.333  w_min 0.939 K  stable True  dS(1 K) +0.263  dS(0.5 K) +0.673
+B_int  2.25  grid 2.216     m 0.333  w_min 0.622 K  stable True  dS(1 K) +0.289  dS(0.5 K) +0.703
+B_int  2.50  grid 2.544     m 0.630  w_min 0.237 K  stable True  dS(1 K) +0.162  dS(0.5 K) +0.461
+B_int  2.75  grid 2.708     m 0.693  w_min 0.232 K  stable True  dS(1 K) +0.165  dS(0.5 K) +0.466
+B_int  3.00  grid 2.955     m 0.756  w_min 0.226 K  stable True  dS(1 K) +0.167  dS(0.5 K) +0.469
+B_int  3.25  grid 3.201     m 0.819  w_min 0.219 K  stable True  dS(1 K) +0.169  dS(0.5 K) +0.468
+B_int  3.50  grid 3.529     m 0.882  w_min 0.212 K  stable True  dS(1 K) +0.170  dS(0.5 K) +0.464
+B_int  3.75  grid 3.693     m 0.945  w_min 0.203 K  stable True  dS(1 K) +0.170  dS(0.5 K) +0.455
+B_int  4.00  grid 4.022     m 1.000  w_min 0.299 K  stable True  dS(1 K) +0.175  dS(0.5 K) +0.454
+B_int  4.50  grid 4.432     m 1.000  w_min 1.133 K  stable True  dS(1 K) +0.266  dS(0.5 K) +0.665
+B_int  5.00  polarised      m 1.000  w_min 1.805 K  stable True  dS(1 K) +0.370  dS(0.5 K) +0.872
+B_int  5.50  polarised      m 1.000  w_min 2.477 K  stable True  dS(1 K) +0.480  dS(0.5 K) +1.057
+B_int  6.00  polarised      m 1.000  w_min 3.149 K  stable True  dS(1 K) +0.592  dS(0.5 K) +1.218
+B_int  7.00  polarised      m 1.000  w_min 4.492 K  stable True  dS(1 K) +0.805  dS(0.5 K) +1.481
+B_int  8.00  polarised      m 1.000  w_min 5.836 K  stable True  dS(1 K) +0.995  dS(0.5 K) +1.688
+B_int  9.00  polarised      m 1.000  w_min 7.179 K  stable True  dS(1 K) +1.160  dS(0.5 K) +1.859

@@ -1,0 +1,4 @@
+2026-12-07 21:48:03 [start] mc/configs/stage2/s2_jpm0.20_thm4.9.json -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/stage2/s2_jpm0.20_thm4.9
+2026-12-07 21:48:05 [build] real lattice (4, 4, 3): N=576, zJ=6, zJ'=2, J=166.7 mK, J'=-33.3 mK, Theta_exch=-4.900 K, B_sat,cl=4.431 T, ewald={'alpha': 0.21110407430863415, 'n_k': 7234, 'n_shifts': 125, 'mode': 'accurate'}, sublattices={'phase_residual': 0.025636039265068522, 'layers_consistent': True, 'proper_colouring': True, 'stacking_consistent': True, 'Jp_bonds_off_sublattice': 0, 'n_Jp': 576, 'counts': [192, 192, 192]} (1.5 s)
+2026-12-07 21:48:09 [graph] captured HB/OR sweeps in 4.5 s
+2026-12-07 21:52:44 [equil] step 500 (0.550 s/sweep incl. 2 OR), elapsed 4.6 min, PT acc min/median 0.00/0.64

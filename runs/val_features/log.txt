@@ -1,0 +1,15 @@
+2026-12-07 20:55:18 [start] mc/configs/val_features.json -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/val_features
+2026-12-07 20:55:25 [build] real lattice (4, 4, 3): N=576, zJ=6, zJ'=2, J=163.7 mK, J'=-24.6 mK, Theta_exch=-4.900 K, B_sat,cl=4.353 T, ewald={'alpha': 0.21110407430863415, 'n_k': 7234, 'n_shifts': 125, 'mode': 'accurate'}, sublattices={'phase_residual': 0.025636039265068522, 'layers_consistent': True, 'proper_colouring': True, 'stacking_consistent': True, 'Jp_bonds_off_sublattice': 0, 'n_Jp': 576, 'counts': [192, 192, 192]} (6.9 s)
+2026-12-07 20:55:39 [graph] captured HB/OR sweeps in 12.2 s
+2026-12-07 20:57:59 [anneal] step 500 (0.279 s/sweep incl. 2 OR), elapsed 2.3 min, PT acc min/median 0.00/0.00
+2026-12-07 20:59:35 [equil] step 500 (0.193 s/sweep incl. 2 OR), elapsed 3.9 min, PT acc min/median 0.04/0.62
+2026-12-07 21:01:32 [equil] step 1000 (0.233 s/sweep incl. 2 OR), elapsed 5.9 min, PT acc min/median 0.04/0.61
+2026-12-07 21:03:20 [measure] step 500 (0.217 s/sweep incl. 2 OR), elapsed 7.7 min, PT acc min/median 0.06/0.61
+2026-12-07 21:06:04 [measure] step 1000 (0.328 s/sweep incl. 2 OR), elapsed 10.4 min, PT acc min/median 0.07/0.61
+2026-12-07 21:08:03 [measure] step 1500 (0.237 s/sweep incl. 2 OR), elapsed 12.4 min, PT acc min/median 0.06/0.61
+2026-12-07 21:09:53 [measure] step 2000 (0.220 s/sweep incl. 2 OR), elapsed 14.2 min, PT acc min/median 0.06/0.61
+2026-12-07 21:11:14 [measure] step 2500 (0.162 s/sweep incl. 2 OR), elapsed 15.6 min, PT acc min/median 0.05/0.61
+2026-12-07 21:12:10 [measure] step 3000 (0.112 s/sweep incl. 2 OR), elapsed 16.5 min, PT acc min/median 0.06/0.61
+2026-12-07 21:13:05 [measure] step 3500 (0.110 s/sweep incl. 2 OR), elapsed 17.4 min, PT acc min/median 0.06/0.61
+2026-12-07 21:14:00 [measure] step 4000 (0.110 s/sweep incl. 2 OR), elapsed 18.3 min, PT acc min/median 0.06/0.61
+2026-12-07 21:14:00 [done] 725 replicas, 2000 measurements, 18.3 min -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/val_features

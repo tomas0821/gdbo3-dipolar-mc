@@ -1,0 +1,28 @@
+# Source: refs/Lin2026_Innovation_SI_CC-BY.pdf (Lin et al., The Innovation 7, 101254 (2026), Supplemental Information, CC BY 4.0), PDF page 5, Figure S7 (embedded bitmap 797x610 px, xref 15).
+# Adapted from [Lin 2026], CC BY 4.0. Machine digitisation of a raster figure.
+# Printed annotations: 'T = 2 K'; 'B_perp = 7.5 T, M_perp = 6.75 muB'; 'B_perp = 1.4 T'. Caption: PPMS; the right y-axis is dM/dB (discrete dots).
+# Axis labels as printed: x 'B (T)'; left y 'M (muB Gd)' [sic, read as muB/Gd]; right y 'dM/dB (muB T^-1)'.
+# Pass A calibration (native px): x B(T): 144.500px->0; 199.000px->1.5; 253.000px->3; 307.000px->4.5; 361.000px->6; 415.500px->7.5; 470.000px->9; 524.000px->10.5; 578.000px->12; 632.000px->13.5; 686.500px->15 (max tick residual 8.81e-03 data units) | y-left M(muB/Gd): 50.500px->8; 105.500px->7; 160.000px->6; 215.000px->5; 270.000px->4; 325.000px->3; 380.000px->2; 435.000px->1; 490.000px->0 (max tick residual 4.14e-03 data units) | y-right dM/dB(muB/T): 50.500px->3; 124.000px->2.5; 197.000px->2; 270.000px->1.5; 343.000px->1; 416.500px->0.5; 490.000px->0 (max tick residual 2.32e-03 data units)
+# Pass B calibration (600 dpi render px): x B(T): 435.500px->0; 599.000px->1.5; 761.000px->3; 924.000px->4.5; 1086.000px->6; 1249.500px->7.5; 1413.000px->9; 1576.000px->10.5; 1738.000px->12; 1900.000px->13.5; 2064.500px->15 (max tick residual 9.14e-03 data units) | y-left M(muB/Gd): 152.500px->8; 318.500px->7; 482.000px->6; 647.000px->5; 812.000px->4; 978.000px->3; 1143.000px->2; 1308.000px->1; 1474.000px->0 (max tick residual 6.65e-03 data units) | y-right dM/dB(muB/T): 152.500px->3; 374.000px->2.5; 593.000px->2; 812.000px->1.5; 1032.000px->1; 1252.500px->0.5; 1474.000px->0 (max tick residual 2.68e-03 data units)
+# Curve: dM/dB at 2 K, B|| (pink dots): isolated dots (blob centroids; a blob may hold 2-3 overlapping dots).
+# Dots touching the x axis are clipped by the axis line; values near 0 are uncertain by ~0.03 muB/T.
+B_T,B_T_passB,dMdB_muB_per_T_passA,dMdB_muB_per_T_passB,dMdB_muB_per_T_mean
+0.0783596,0.0803179,1.68883,1.68943,1.68913
+0.0884017,0.0903426,1.9448,1.94491,1.94485
+8.42743,,2.5666,,2.5666
+8.55179,8.5483,0.0222493,0.0225626,0.0224059
+8.77276,8.76888,0.109745,0.111156,0.11045
+9.16522,9.16113,0.0244721,0.024908,0.0246901
+9.31334,9.30852,2.58026,2.57913,2.5797
+9.66533,9.66912,0.0108591,0.0101906,0.0105248
+9.8255,9.82901,2.54611,2.54504,2.54557
+9.88918,9.89258,0.0660269,0.0675235,0.0667752
+10.2186,10.2222,0.0241306,0.0245932,0.0243619
+10.5176,10.5199,2.54611,2.54504,2.54557
+10.9269,10.9286,0.0508687,0.0523949,0.0516318
+11.2576,11.2611,0.0275986,0.0281053,0.0278519
+11.2651,11.2661,2.55294,2.55186,2.5524
+12.331,12.3321,0.0289122,0.0293449,0.0291285
+13.3184,,2.55385,,2.55385
+13.3691,13.3665,0.0306199,0.0314426,0.0310313
+13.8882,,2.55806,,2.55806

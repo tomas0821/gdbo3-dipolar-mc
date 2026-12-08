@@ -1,0 +1,9 @@
+2026-12-07 23:18:00 [start] mc/configs/prod/si_borate.json -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/si_borate
+2026-12-07 23:18:05 [build] real lattice (4, 4, 3): N=576, zJ=6, zJ'=2, J=154.4 mK, J'=-15.4 mK, Theta_exch=-4.700 K, B_sat,cl=4.104 T, ewald={'alpha': 0.21110407430863415, 'n_k': 7234, 'n_shifts': 125, 'mode': 'accurate'}, sublattices={'phase_residual': 0.025636039265068522, 'layers_consistent': True, 'proper_colouring': True, 'stacking_consistent': True, 'Jp_bonds_off_sublattice': 0, 'n_Jp': 576, 'counts': [192, 192, 192]} (4.5 s)
+2026-12-07 23:18:18 [graph] captured HB/OR sweeps in 11.9 s
+2026-12-07 23:22:57 [equil] step 500 (0.559 s/sweep incl. 2 OR), elapsed 4.7 min, PT acc min/median 0.00/0.64
+2026-12-07 23:27:08 [measure] step 500 (0.502 s/sweep incl. 2 OR), elapsed 8.8 min, PT acc min/median 0.02/0.65
+2026-12-07 23:29:44 [measure] step 1000 (0.312 s/sweep incl. 2 OR), elapsed 11.4 min, PT acc min/median 0.01/0.65
+2026-12-07 23:32:20 [measure] step 1500 (0.312 s/sweep incl. 2 OR), elapsed 14.0 min, PT acc min/median 0.01/0.65
+2026-12-07 23:34:55 [measure] step 2000 (0.311 s/sweep incl. 2 OR), elapsed 16.6 min, PT acc min/median 0.01/0.64
+2026-12-07 23:34:56 [done] 316 replicas, 1000 measurements, 16.6 min -> /home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/si_borate

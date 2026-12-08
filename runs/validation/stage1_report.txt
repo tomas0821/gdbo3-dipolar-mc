@@ -1,0 +1,60 @@
+== 1. real_pilot reproduction (engine, 4x6x2, pilot conventions) and box effect (4x4x3)
+   engine run 4.2 min vs pilot 28.4 min (1706 s); box443 3.0 min
+   C(T>=0.6 K): engine-pilot z-scores (engine jackknife error only): median |z| = 1.0, max |z| = 3.5; mean |dC| = 0.059
+   upper C peak (repro 4x6x2): T = 1.70 K, C = 1.50 +- 0.07
+   upper C peak (box 4x4x3): T = 1.90 K, C = 1.36 +- 0.08
+   m(b) c*, 0.4 K: engine-pilot max |dm| = 0.001 (at b=0.70); median |dm| = 0.0001
+   plateau c*, 0.4 K [repro]: m(b=0.25..0.46) = 0.298..0.335; step (first b with m>0.45) = 0.56
+   plateau c*, 0.4 K [4×4×3]: m(b=0.25..0.46) = 0.302..0.331; step (first b with m>0.45) = 0.60
+   m(b) c*, 0.7 K: engine-pilot max |dm| = 0.155 (at b=0.53); median |dm| = 0.0002
+   plateau c*, 0.7 K [repro]: m(b=0.25..0.46) = 0.279..0.340; step (first b with m>0.45) = 0.56
+   plateau c*, 0.7 K [4×4×3]: m(b=0.25..0.46) = 0.284..0.332; step (first b with m>0.45) = 0.56
+   m(b) a, 0.4 K: engine-pilot max |dm| = 0.001 (at b=0.49); median |dm| = 0.0002
+
+== 2. real_T0 reproduction and box effect (0.05 K, energetic plateau edges)
+   4×6×2: plateau m = 0.328..0.333 for b in 0.26..0.47; jump at b = 0.56; dE(high-m - uud) at first high-m b: +0.091 K; energy-crossing upper edge b = 0.575; lower edge (m>0.32) b ~ 0.23
+      dE per b (high-m replicas): 0.56:+0.091 0.59:-0.093 0.62:-0.299 0.65:-0.527 0.68:-0.776 0.71:-1.048 0.74:-1.341 0.77:-1.655 0.80:-1.994
+   4×4×3: plateau m = 0.329..0.333 for b in 0.26..0.47; jump at b = 0.56; dE(high-m - uud) at first high-m b: +0.383 K; energy-crossing upper edge b = 0.619; lower edge (m>0.32) b ~ 0.20
+      dE per b (high-m replicas): 0.56:+0.383 0.59:+0.252 0.62:-0.006 0.65:-0.234 0.68:-0.483 0.71:-0.754 0.74:-1.046 0.77:-1.360 0.80:-1.696
+
+== 3. idealised-lattice limit vs pilot/dip_pilot (J'/J = -0.25)
+   zero-field C: max |dC| = 0.249, median |z| = 1.6; upper peak (T > 1.2 K) engine T = 2.05 K (pilot 2.05 K)
+   m(b) 0.35 K: max |dm| = 0.005, median |dm| = 0.0001
+   m(b) 0.5 K: max |dm| = 0.012, median |dm| = 0.0001
+   m(b) 0.7 K: max |dm| = 0.214, median |dm| = 0.0001
+
+== 4. production-feature run (4x4x3, accurate Ewald, MH on-site, 2 OR, PT)
+   725 replicas, 18.3 min, sweeps {'anneal': 500, 'equil': 1000, 'measure': 4000, 'n_or': 2}
+   PT group 0: acceptance min 0.06, median 0.59; T<=0.6 K min 0.47
+   PT group 1: acceptance min 0.15, median 0.73; T<=0.6 K min nan
+   PT group 2: acceptance min 0.07, median 0.58; T<=0.6 K min 0.57
+   copy 0: upper C peak T = 1.942 K (C = 1.45); C(0.3..0.6 K) = 0.30:1.09 0.31:1.11 0.36:1.13 0.40:1.43 0.45:1.75 0.51:1.30 0.56:1.23
+      T=0.300: C=1.094+-0.036 Ozl=0.697 Oxyl=0.387 Oz(coh)=0.696 Oxy(coh)=0.378 Uz=0.666 Uxy=0.663 |m|=0.0166
+      T=0.497: C=1.449+-0.055 Ozl=0.748 Oxyl=0.267 Oz(coh)=0.746 Oxy(coh)=0.205 Uz=0.666 Uxy=0.498 |m|=0.0894
+      T=0.872: C=1.070+-0.027 Ozl=0.692 Oxyl=0.165 Oz(coh)=0.689 Oxy(coh)=0.075 Uz=0.666 Uxy=0.426 |m|=0.0693
+      T=1.208: C=1.014+-0.036 Ozl=0.623 Oxyl=0.153 Oz(coh)=0.618 Oxy(coh)=0.064 Uz=0.665 Uxy=0.463 |m|=0.0384
+      T=1.487: C=1.092+-0.035 Ozl=0.556 Oxyl=0.150 Oz(coh)=0.547 Oxy(coh)=0.062 Uz=0.663 Uxy=0.494 |m|=0.0257
+      T=1.776: C=1.343+-0.044 Ozl=0.456 Oxyl=0.151 Oz(coh)=0.438 Oxy(coh)=0.061 Uz=0.653 Uxy=0.487 |m|=0.0204
+      T=2.000: C=1.376+-0.055 Ozl=0.321 Oxyl=0.153 Oz(coh)=0.283 Oxy(coh)=0.062 Uz=0.574 Uxy=0.498 |m|=0.0204
+      T=2.500: C=0.560+-0.021 Ozl=0.181 Oxyl=0.154 Oz(coh)=0.106 Oxy(coh)=0.062 Uz=0.374 Uxy=0.497 |m|=0.0213
+   copy 1: upper C peak T = 1.885 K (C = 1.40); C(0.3..0.6 K) = 0.30:1.08 0.31:1.14 0.36:1.17 0.40:1.42 0.45:1.71 0.51:1.35 0.56:1.23
+      T=0.300: C=1.084+-0.025 Ozl=0.697 Oxyl=0.386 Oz(coh)=0.696 Oxy(coh)=0.378 Uz=0.666 Uxy=0.663 |m|=0.0166
+      T=0.497: C=1.425+-0.043 Ozl=0.748 Oxyl=0.266 Oz(coh)=0.747 Oxy(coh)=0.204 Uz=0.666 Uxy=0.485 |m|=0.0899
+      T=0.872: C=1.004+-0.033 Ozl=0.693 Oxyl=0.165 Oz(coh)=0.690 Oxy(coh)=0.075 Uz=0.666 Uxy=0.441 |m|=0.0698
+      T=1.208: C=1.039+-0.027 Ozl=0.623 Oxyl=0.153 Oz(coh)=0.618 Oxy(coh)=0.064 Uz=0.665 Uxy=0.468 |m|=0.0393
+      T=1.487: C=1.139+-0.039 Ozl=0.556 Oxyl=0.151 Oz(coh)=0.547 Oxy(coh)=0.062 Uz=0.663 Uxy=0.486 |m|=0.0255
+      T=1.776: C=1.294+-0.049 Ozl=0.455 Oxyl=0.151 Oz(coh)=0.437 Oxy(coh)=0.061 Uz=0.652 Uxy=0.503 |m|=0.0204
+      T=2.000: C=1.271+-0.032 Ozl=0.321 Oxyl=0.153 Oz(coh)=0.283 Oxy(coh)=0.062 Uz=0.579 Uxy=0.487 |m|=0.0204
+      T=2.500: C=0.577+-0.025 Ozl=0.180 Oxyl=0.155 Oz(coh)=0.105 Oxy(coh)=0.061 Uz=0.355 Uxy=0.500 |m|=0.0214
+   chi from zero-field fluctuations (8 PT copies, 2-40 K), CW fits of 1/chi_int:
+      a : CW 10-40 K: Theta = -4.283 K, C = 8.014 emu K/mol (exact high-T Theta_int = -3.625 K; quantum Curie C = 7.878)
+      a : CW 20-40 K: Theta = -4.048 K, C = 7.949 emu K/mol (exact high-T Theta_int = -3.625 K; quantum Curie C = 7.878)
+      b : CW 10-40 K: Theta = -3.933 K, C = 7.900 emu K/mol (exact high-T Theta_int = -3.631 K; quantum Curie C = 7.878)
+      b : CW 20-40 K: Theta = -3.758 K, C = 7.854 emu K/mol (exact high-T Theta_int = -3.631 K; quantum Curie C = 7.878)
+      c*: CW 10-40 K: Theta = -5.381 K, C = 8.036 emu K/mol (exact high-T Theta_int = -4.538 K; quantum Curie C = 7.878)
+      c*: CW 20-40 K: Theta = -4.894 K, C = 7.919 emu K/mol (exact high-T Theta_int = -4.538 K; quantum Curie C = 7.878)
+      expected intrinsic anisotropy Theta_a - Theta_c* = +0.914 K, Theta_b - Theta_c* = +0.907 K
+   entropy B = 0 (copy 0): S(60 K) = 2.5299 (ln 4pi = 2.5310); S(10 K) = 2.498; S(1.77 K) = 1.838; S(0.9 K) = 1.108; S(0.3 K) = -0.248 k_B per spin
+   entropy B ∥ c*, b = 0.35: S(60 K) = 2.5269 (ln 4pi = 2.5310); S(10 K) = 2.453; S(1.77 K) = 1.468; S(0.9 K) = 0.574; S(0.3 K) = -0.577 k_B per spin
+   branch up at 0.4 K: 0.40:0.324 0.42:0.326 0.44:0.328 0.46:0.331 0.48:0.334 0.50:0.336 0.52:0.340 0.54:0.343 0.56:0.348 0.58:0.354 0.60:0.363 0.62:0.381 0.64:0.664 0.66:0.686 0.68:0.708 0.70:0.730
+   branch down at 0.4 K: 0.40:0.324 0.42:0.326 0.44:0.328 0.46:0.331 0.48:0.334 0.50:0.421 0.52:0.535 0.54:0.557 0.56:0.578 0.58:0.600 0.60:0.621 0.62:0.643 0.64:0.664 0.66:0.686 0.68:0.708 0.70:0.730

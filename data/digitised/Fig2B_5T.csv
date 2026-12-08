@@ -1,0 +1,53 @@
+# Source: refs/Lin2026_Innovation_VoR_CC-BY.pdf (Lin et al., The Innovation 7, 101254 (2026), CC BY 4.0),
+#   PDF page 4 (printed p. 3), Figure 2B. Adapted from [Lin 2026], CC BY 4.0. Machine digitisation.
+# Axis labels as printed: x 'T (K)', y 'C_p (J mol^-1 K^-1 Gd)' [sic; per mole of Gd]. Legend title 'Strong B_perp'. Annotation 'T_N3 (B: 1.5 -> 3 T)' with an orange dashed arrow (not digitised).
+# Curve: B_perp = 5 T; series from the vector fill colour RGB (0.031, 0.667, 0.678), matched to the legend symbol of the same colour (legend order 1.5, 2, 2.5, 3, 5, 9 T).
+# y quantity is C_p itself (not C_p/T).
+# Pass A = vector ring-marker centres (bbox centre) from page.get_drawings().
+# Pass B = 600-dpi raster; ring template correlation on a soft colour-membership map (tolerance 30/255); paired to the nearest pass-A marker within 3 px. Empty pass-B cell = marker hidden or unresolved.
+# Pass A calibration (PDF pt): x T(K) [pt]: 190.882pt->0; 212.348pt->1; 233.815pt->2; 255.255pt->3; 276.721pt->4; 298.187pt->5 (max tick residual 4.56e-04 data units) | y Cp [pt]: 146.189pt->0; 118.607pt->10; 91.050pt->20; 63.469pt->30 (max tick residual 2.69e-03 data units)
+# Pass B calibration (600 dpi px): x T(K) [px@600dpi]: 174.500px->0; 353.000px->1; 531.500px->2; 710.500px->3; 889.500px->4; 1068.500px->5 (max tick residual 1.92e-03 data units) | y Cp [px@600dpi]: 842.500px->0; 612.500px->10; 383.500px->20; 153.500px->30 (max tick residual 1.31e-02 data units)
+# T_K is the pass-A temperature, T_K_passB the matched pass-B marker temperature. One row per plotted marker.
+# Markers centred at T > 5.0 K sit on the right frame edge and are only partly printed (clipped); their pass-A centre comes from the complete vector path, pass B is usually empty there.
+T_K,T_K_passB,Cp_passA,Cp_passB,Cp_mean
+0.147527,,0.0217081,,0.0217081
+0.172624,,0.0591001,,0.0591001
+0.197718,,0.124969,,0.124969
+0.222817,,0.208928,,0.208928
+0.247939,,0.320673,,0.320673
+0.273037,,0.451715,,0.451715
+0.299272,0.31258,0.590915,0.656692,0.623803
+0.324365,,0.749772,,0.749772
+0.349395,0.352066,0.945809,0.936215,0.941012
+0.42241,0.415062,1.03931,0.971216,1.00526
+0.456635,,1.21678,,1.21678
+0.493153,,1.44966,,1.44966
+0.533085,0.534348,1.64624,1.62438,1.63531
+0.576361,0.574894,1.88866,1.88154,1.8851
+0.622006,0.624611,2.07515,2.07,2.07258
+0.673362,0.674277,2.33673,2.32758,2.33215
+0.728108,0.728756,2.616,2.59957,2.60779
+0.78631,0.787385,2.84975,2.84049,2.84512
+0.850132,0.850601,3.09222,3.0831,3.08766
+0.918576,0.918517,3.35325,3.33784,3.34555
+0.992732,0.991291,3.54928,3.53463,3.54196
+1.07253,1.07102,3.7641,3.74313,3.75361
+1.15924,1.15929,3.99735,3.98823,3.99279
+1.2528,1.25321,4.21199,4.20141,4.2067
+1.35313,1.35351,4.39863,4.38851,4.39357
+1.46266,1.46294,4.5481,4.53483,4.54146
+1.58125,1.58137,4.73441,4.72555,4.72998
+1.70676,1.70676,4.89309,4.88121,4.88715
+1.84474,1.84461,5.05195,5.04289,5.04742
+1.99298,1.99258,5.18263,5.16852,5.17557
+2.15271,2.15317,5.24816,5.23587,5.24202
+2.32607,2.32598,5.27635,5.26633,5.27134
+2.51424,2.51432,5.39712,5.38972,5.39342
+2.71725,2.71776,5.38755,5.37936,5.38345
+2.93281,2.93276,5.41587,5.40438,5.41013
+3.16893,3.16911,5.46244,5.44858,5.45551
+3.42327,3.42414,5.42491,5.41726,5.42108
+3.69818,3.69817,5.38755,5.37802,5.38278
+3.99589,3.9958,5.34116,5.32979,5.33547
+4.30836,4.30806,5.24816,5.23744,5.2428
+4.67337,4.67395,5.06152,5.04997,5.05574

@@ -1,0 +1,45 @@
+# Source: refs/Lin2026_Innovation_VoR_CC-BY.pdf (Lin et al., The Innovation 7, 101254 (2026), CC BY 4.0),
+#   PDF page 5 (printed p. 4), Figure 3B. Adapted from [Lin 2026], CC BY 4.0. Machine digitisation.
+# Axis labels as printed: x 'B (T)'; y 'M (muB / Gd3+)'. Caption: B|| circle lines, B_perp triangle lines.
+# Pass A = vector marker centres from page.get_drawings(); pass B = 600-dpi raster, white-interior blob centroids.
+# Pass A calibration (PDF pt): x B(T) [pt]: 236.252pt->0; 270.063pt->2; 303.874pt->4; 337.684pt->6; 371.494pt->8 (max tick residual 2.70e-05 data units) | y M(muB/Gd) [pt]: 172.543pt->0; 144.137pt->2; 115.732pt->4; 87.293pt->6; 58.888pt->8 (max tick residual 9.29e-04 data units)
+# Pass B calibration (600 dpi px): x B(T) [px@600dpi]: 260.500px->0; 542.000px->2; 823.500px->4; 1105.500px->6; 1387.500px->8 (max tick residual 2.13e-03 data units) | y M(muB/Gd) [px@600dpi]: 1062.500px->0; 825.500px->2; 588.500px->4; 351.500px->6; 115.500px->8 (max tick residual 3.38e-03 data units)
+# Triangle anchor = inner-outline centroid + 0.004 pt (fitted to the dotted connecting line).
+# B_T is the pass-A field; B_T_passB is the field of the matched pass-B marker. Empty = marker hidden in pass B.
+# Curve: B_perp (triangles), T = 24 K (temperature from the panel's '2 K ... 26 K, dT = 2 K' annotation and the drawing order of the series).
+B_T,B_T_passB,M_muB_per_Gd_passA,M_muB_per_Gd_passB,M_muB_per_Gd_mean
+0.198715,,0.0972,,0.0972
+0.399778,,0.191923,,0.191923
+0.599094,,0.288939,,0.288939
+0.800162,,0.383763,,0.383763
+0.999433,,0.478466,,0.478466
+1.19866,,0.573333,,0.573333
+1.39982,,0.67031,,0.67031
+1.59901,,0.762902,,0.762902
+1.80017,,0.859881,,0.859881
+1.99941,,0.952372,,0.952372
+2.19867,,1.04718,,1.04718
+2.39978,,1.13968,,1.13968
+2.59905,,1.23225,,1.23225
+2.80016,,1.32471,,1.32471
+2.9994,,1.41501,,1.41501
+3.19865,,1.50524,,1.50524
+3.39978,,1.59782,,1.59782
+3.59901,,1.69028,,1.69028
+3.80012,,1.78053,,1.78053
+3.99941,,1.86858,,1.86858
+4.19861,,1.95655,,1.95655
+4.39979,,2.04233,,2.04233
+4.59898,,2.13478,,2.13478
+4.80018,4.8,2.21383,2.21502,2.21443
+4.99935,4.99926,2.29951,2.29949,2.2995
+5.19865,5.1987,2.38309,2.38148,2.38228
+5.39974,5.39982,2.47104,2.46709,2.46906
+5.59903,5.59913,2.55232,2.55029,2.5513
+5.80012,5.8,2.63349,2.63327,2.63338
+5.99941,5.99918,2.71254,2.71145,2.71199
+6.19859,,2.78698,,2.78698
+6.39974,6.39946,2.86821,2.86408,2.86615
+6.59897,6.59892,2.94943,2.94725,2.94834
+6.80013,6.79959,3.02844,3.02441,3.02642
+6.99935,6.99935,3.10062,3.09938,3.1

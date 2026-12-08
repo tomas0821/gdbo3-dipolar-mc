@@ -1,0 +1,17 @@
+{
+ "lower": {
+  "B_int_SC": null,
+  "B_S_classical": null,
+  "B_S_lswt": null
+ },
+ "upper": {
+  "B_int_SC": null,
+  "B_S_classical": null,
+  "B_S_lswt": null
+ }
+}
+B0 dS(T) = 0.2:+1.508 0.3:+1.110 0.4:+0.845 0.5:+0.657 0.6:+0.520 0.7:+0.419 0.8:+0.343 0.9:+0.285 1.0:+0.239 1.2:+0.175 1.5:+0.117 w_min 1.5234
+uud dS(T) = 0.2:+1.387 0.3:+1.005 0.4:+0.758 0.5:+0.587 0.6:+0.464 0.7:+0.373 0.8:+0.305 0.9:+0.254 1.0:+0.213 1.2:+0.156 1.5:+0.104 w_min 0.9503
+high 18 fields; unstable: 0 Ezp range -0.0782 -0.0412
+low 5 fields; unstable: 0 Ezp range -0.1257 -0.1188
+uud 22 fields; unstable: 0 Ezp range -0.1213 -0.1025
