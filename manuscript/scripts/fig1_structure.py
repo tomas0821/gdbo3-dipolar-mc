@@ -17,7 +17,7 @@ lat = E.lattice_real((3, 3, 3))
 R = lat.R
 z = R[:, 2]
 layer = lat.layer
-fig = plt.figure(figsize=(7.1, 2.75))
+fig = plt.figure(figsize=(6.2, 2.75))
 gs = fig.add_gridspec(1, 3, width_ratios=[1.15, 1.0, 0.95], wspace=0.42)
 # (a) one layer
 ax = fig.add_subplot(gs[0])
@@ -34,9 +34,9 @@ ax.scatter(P[gd1, 0], P[gd1, 1], s=22, c=C_GD1, edgecolors='white', linewidths=0
 ax.scatter(P[~gd1, 0], P[~gd1, 1], s=22, c=C_GD2, edgecolors='white', linewidths=0.5, zorder=3, label='Gd2 (8f)')
 ax.set_aspect('equal'); ax.set_xlim(P[:, 0].min() + 6, P[:, 0].min() + 30); ax.set_ylim(P[:, 1].min() + 1, P[:, 1].min() + 17)
 ax.set_xlabel('x ∥ a (Å)'); ax.set_ylabel('y ∥ b (Å)')
-ax.legend(loc='upper center', fontsize=7, frameon=False, handletextpad=0.1, ncol=2, bbox_to_anchor=(0.5, -0.40),
+ax.legend(loc='upper center', fontsize=8.5, frameon=False, handletextpad=0.1, ncol=2, bbox_to_anchor=(0.5, -0.40),
           columnspacing=0.8)
-ax.text(0.5, 1.0, 'J: 3.78–3.92 Å', transform=ax.transAxes, ha='center', va='bottom', fontsize=7.5, color=INK2,
+ax.text(0.5, 1.0, 'J: 3.78–3.92 Å', transform=ax.transAxes, ha='center', va='bottom', fontsize=8.5, color=INK2,
         bbox=dict(fc='white', ec='none', pad=1))
 ax.set_title('(a) one layer, along c*', loc='left', fontsize=9, pad=12)
 # (b) side view: project onto (x, z) for a slab |y - y0| < 1 A
@@ -56,7 +56,7 @@ ax.scatter(Q[g1, 0], Q[g1, 2], s=22, c=C_GD1, edgecolors='white', linewidths=0.5
 ax.scatter(Q[~g1, 0], Q[~g1, 2], s=22, c=C_GD2, edgecolors='white', linewidths=0.5, zorder=3)
 ax.set_aspect('equal'); ax.set_xlim(-1.5, 14.5); ax.set_ylim(2.5, 19.5)
 ax.set_xlabel('x ∥ a (Å)'); ax.set_ylabel('z ∥ c* (Å)')
-ax.text(0.5, 1.0, "J′: 4.45 Å (eclipsed)", transform=ax.transAxes, ha='center', va='bottom', fontsize=7.5, color=C_JP)
+ax.text(0.5, 1.0, "J′: 4.45 Å (eclipsed)", transform=ax.transAxes, ha='center', va='bottom', fontsize=8.5, color=C_JP)
 ax.set_title('(b) stacking, slab ⊥ b', loc='left', fontsize=9, pad=12)
 # (c) platelet photo crops
 ax = fig.add_subplot(gs[2])
@@ -70,8 +70,7 @@ edge_r = np.asarray(Image.fromarray(edge).resize((int(edge.shape[1] * H / edge.s
 gap = np.full((H, 8, 3), 255, np.uint8)
 ax.imshow(np.concatenate([face, gap, edge_r], 1)); ax.set_xticks([]); ax.set_yticks([])
 ax.set_title('(c) measured crystal', loc='left', fontsize=9)
-ax.text(0.30, -0.04, 'face (B∥)', transform=ax.transAxes, ha='center', va='top', fontsize=7.5, color=INK2)
-ax.text(0.82, -0.04, 'edge-on (B⊥)', transform=ax.transAxes, ha='center', va='top', fontsize=7.5, color=INK2)
-ax.text(0.0, -0.2, 'adapted from Lin et al. (2026),\nSI Fig. S1, CC BY 4.0', transform=ax.transAxes, va='top', fontsize=6.3, color=INK2)
+ax.text(0.34, -0.04, 'face\n(B∥ in plane)', transform=ax.transAxes, ha='center', va='top', fontsize=8.5, color=INK2)
+ax.text(0.86, -0.04, 'edge-on\n(B⊥)', transform=ax.transAxes, ha='center', va='top', fontsize=8.5, color=INK2)
 fig.savefig(ROOT + '/manuscript/figures/fig1_structure.pdf', bbox_inches='tight')
 fig.savefig(ROOT + '/manuscript/figures/fig1_structure.png', dpi=200, bbox_inches='tight')

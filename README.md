@@ -45,6 +45,7 @@ authors' raw data.
 | `runs/*.sh`, `runs/*.out` | Launch scripts and console logs, kept verbatim as records; they contain the original machine's paths |
 | `manuscript/scripts/results.py` | Computes every number quoted in the paper (`manuscript/numbers.json`) and draws Figs. 2–6 and the supplementary figures |
 | `manuscript/scripts/fig1_structure.py`, `fig2_fit.py`, `si_tables.py` | Fig. 1, Fig. 2, and the bodies of Supplementary Tables S8–S10 |
+| `manuscript/scripts/cw_shared_c.py` | Curie–Weiss fits of the measured and the model susceptibility, with a separate and with a common Curie constant per field direction; writes `manuscript/cw_shared_c.json`, which `fig2_fit.py` reads |
 | `manuscript/numbers.json` | All quoted numbers, as produced by `results.py` |
 | `manuscript/figures/` | The figures as published in the submitted version |
 
@@ -62,6 +63,8 @@ Run tags:
 pip install numpy scipy pandas matplotlib torch   # versions used: see below
 cd manuscript/scripts
 python results.py          # writes ../numbers.json and ../figures/*.pdf from runs/ and data/digitised/
+python cw_shared_c.py      # writes ../cw_shared_c.json (Curie-Weiss fits, Fig. 2c)
+python fig2_fit.py         # Fig. 2
 ```
 
 - **Run location:** the scripts locate the archive root from their own path. Set `GDBO3_ROOT` to override it.
@@ -69,6 +72,13 @@ python results.py          # writes ../numbers.json and ../figures/*.pdf from ru
   used one NVIDIA RTX 3050 (8 GB).
 - **Reproducibility check:** the archive was tested by re-running `results.py` from this copy and comparing the
   output with the published `numbers.json`.
+
+## Versions
+
+- **v1.1:** adds `cw_shared_c.py` and its output `manuscript/cw_shared_c.json`. Every figure is redrawn for the journal's
+  two-column layout. Fig. S2 gains the in-plane curve of the J′/J = −0.05, Θ = −5.1 K point. `numbers.json` and all
+  simulation outputs are unchanged from v1.0.
+- **v1.0:** first release.
 
 ## Software versions
 

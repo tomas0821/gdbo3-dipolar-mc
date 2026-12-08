@@ -13,7 +13,7 @@ import analysis as A  # noqa: E402
 
 FIG = ROOT + '/manuscript/figures'
 DIG = ROOT + '/data/digitised'
-plt.rcParams.update({'font.size': 8.5, 'font.family': 'DejaVu Sans', 'axes.linewidth': 0.7,
+plt.rcParams.update({'font.size': 9, 'legend.fontsize': 8.5, 'xtick.labelsize': 8.5, 'ytick.labelsize': 8.5, 'font.family': 'DejaVu Sans', 'axes.linewidth': 0.7,
                      'xtick.major.width': 0.7, 'ytick.major.width': 0.7, 'legend.frameon': False,
                      'axes.spines.top': False, 'axes.spines.right': False, 'savefig.dpi': 300})
 INK, INK2 = '#1f2328', '#6b7280'
@@ -63,7 +63,7 @@ def grid_curve(r, g, T, f):
 
 
 def panel_label(ax, s, x=-0.16, y=1.02):
-    ax.text(x, y, s, transform=ax.transAxes, fontsize=9.5, fontweight='bold', va='bottom', ha='left', color=INK)
+    ax.text(x, y, s, transform=ax.transAxes, fontsize=10.5, fontweight='bold', va='bottom', ha='left', color=INK)
 
 
 def save(fig, name):

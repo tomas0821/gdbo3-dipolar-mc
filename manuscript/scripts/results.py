@@ -177,11 +177,11 @@ def T_of_S(Starget, Ba, N, Q=None, Tmin=0.2):
 
 # ------------------------------------------------------------------------------------------------ Fig. 3: zero-field order
 def fig3():
-    fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.4), gridspec_kw=dict(wspace=0.45))
+    fig, ax = plt.subplots(1, 3, figsize=(6.2, 2.35), gridspec_kw=dict(wspace=0.5))
     a = ax[0]
     T, Cp = dig('Fig2A_0T.csv'); TL, CL = dig('Fig2A_LuBO3.csv')
     Cm = Cp - np.interp(T, TL, CL, left=0, right=np.nan) if len(TL) else Cp
-    a.plot(T, Cm, 'o', ms=2.6, mfc='none', mec=DATA, mew=0.6, label='Lin, 0 T')
+    a.plot(T, Cm, 'o', ms=2.6, mfc='none', mec=DATA, mew=0.6, label='measured')
     runs = [('576', MAIN, C1)]
     f1 = one('fss1296/pts/main_*'); f2 = one('fss2304/pts/main_*')
     if f1: runs.append(('1296', f1, C2))
@@ -190,8 +190,8 @@ def fig3():
     for lab, d, col in runs:
         r = A.load(d); fg = S2.find_groups(r)
         T_, C, Ce = ladder(r, fg['C'], r.C())
-        s = T_ <= 6
-        a.plot(T_[s & (T_ >= 0.9)], R * C[s & (T_ >= 0.9)], '-', color=col, lw=1.2, label=f'{lab} spins')
+        s = (T_ <= 6) & (T_ > T_.min())             # the lowest replica of each ladder is an edge artefact: not drawn
+        a.plot(T_[s & (T_ >= 0.9)], R * C[s & (T_ >= 0.9)], '-', color=col, lw=1.2, label=f'{lab}')
         a.plot(T_[s & (T_ < 0.9)], R * C[s & (T_ < 0.9)], ':', color=col, lw=1.0)
         tn[lab] = S2.tn3(r)[0]
         o_ = np.argsort(T); Td, Cd = T[o_], Cm[o_]
@@ -204,26 +204,28 @@ def fig3():
     dC0 = np.gradient(DG[0], lnT)                     # zero-field Bose correction to C, from the 576-spin T -> 0 state
     Cq0 = np.interp(Tc, Tz, Cz) + dC0
     w = (Tc >= 0.5) & (Tc <= 1.5)
-    a.plot(Tc[w], R * Cq0[w], '--', color=INK, lw=1.0, label='576 + Bose')
+    a.plot(Tc[w], R * Cq0[w], '--', color=INK, lw=1.0, label='576, Bose')
     o = np.argsort(T); w2 = (T[o] >= 0.5) & (T[o] <= 1.5)
     OUT['C0_bose_rms_0p5_1p5'] = dict(q=float(np.sqrt(np.mean((np.interp(T[o][w2], Tc, R * Cq0) - Cm[o][w2]) ** 2))),
                                       cl=float(np.sqrt(np.mean((np.interp(T[o][w2], Tz, R * Cz) - Cm[o][w2]) ** 2))),
                                       mean_data=float(Cm[o][w2].mean()))
     a.axvline(1.77, color=INK2, lw=0.6, ls=':')
-    a.set_xlim(0, 5); a.set_ylim(0, None); a.set_xlabel('T (K)'); a.set_ylabel('C (J mol⁻¹ K⁻¹)')
-    a.legend(fontsize=7.5, loc='upper right'); panel_label(a, 'a')
+    a.set_xlim(0, 5); a.set_ylim(0, 17); a.set_xlabel('T (K)'); a.set_ylabel('C (J mol⁻¹ K⁻¹)')
+    a.legend(fontsize=8, loc='upper right', bbox_to_anchor=(1.1, 1.03), handlelength=1.0, handletextpad=0.4, labelspacing=0.25, borderaxespad=0)
+    panel_label(a, 'a')
     # (b) order parameters
     b = ax[1]
     for lab, d, col in runs[:2]:
         r = A.load(d); fg = S2.find_groups(r)
-        for op, ls, nm in (('Oz', '-', r'$O_z$'), ('Oxyl', '--', r'$O_{xy}$ (per layer)')):
+        for op, ls, nm in (('Oz', '-', r'$O_z$'), ('Oxyl', '--', r'$O_{xy}$')):
             T_, v, _ = ladder(r, fg['C'], r.mean(op + '2'))
             s = T_ <= 4
-            b.plot(T_[s], np.sqrt(np.maximum(v[s], 0)), ls, color=col, lw=1.2, label=f'{nm}, {lab}')
+            sp = s & (T_ > T_.min())                  # lowest replica not drawn (edge artefact)
+            b.plot(T_[sp], np.sqrt(np.maximum(v[sp], 0)), ls, color=col, lw=1.2, label=f'{nm}, {lab}')
             OUT.setdefault('order_T', {})[f'{op}_{lab}'] = dict(T=T_[s].tolist(), rms=np.sqrt(np.maximum(v[s], 0)).tolist())
     b.axvline(1.77, color=INK2, lw=0.6, ls=':')
     b.set_xlim(0, 4); b.set_ylim(0, 1); b.set_xlabel('T (K)'); b.set_ylabel('rms order parameter')
-    b.legend(fontsize=7.5, loc='upper right'); panel_label(b, 'b')
+    b.legend(fontsize=8.5, loc='upper right'); panel_label(b, 'b')
     # (c) Binder cumulant of O_z near T_N3
     c = ax[2]
     bc = {}
@@ -235,7 +237,7 @@ def fig3():
         bc[lab] = (T_[s].tolist(), U[s].tolist())
     OUT['binder'] = bc
     c.axvline(1.77, color=INK2, lw=0.6, ls=':')
-    c.set_xlabel('T (K)'); c.set_ylabel(r'Binder cumulant $U(O_z)$'); c.legend(fontsize=7.5, title='spins', title_fontsize=7.5)
+    c.set_xlabel('T (K)'); c.set_ylabel(r'Binder cumulant $U(O_z)$'); c.legend(fontsize=8.5, title='spins', title_fontsize=8.5)
     panel_label(c, 'c')
     save(fig, 'fig3_order')
 
@@ -254,14 +256,15 @@ def mcurve(r, gid, T):
 
 
 def fig4():
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.7), gridspec_kw=dict(wspace=0.28))
+    fig, ax = plt.subplots(1, 2, figsize=(6.2, 3.3), gridspec_kw=dict(wspace=0.3))
+    fig.subplots_adjust(bottom=0.36)
     MSAT = 7.0
     # (a) 2 K, three axes, M in muB per Gd
     a = ax[0]
     for d, col in (('Bperp', C1), ('Bpar', C2)):
         B, M = dig(f'Fig3B_{d}_2K.csv')
         a.plot(B, M, 'o', ms=2.6, mfc='none', mec=col, mew=0.6,
-               label={'Bperp': 'Lin Fig. 3B, B ∥ c*', 'Bpar': 'Lin Fig. 3B, in plane'}[d])
+               label={'Bperp': 'measured ∥ c*', 'Bpar': 'measured, in plane'}[d])
     res2 = {}
     for axn, col, N, ls in (('c', C1, Np, '-'), ('a', C2, Nq, '-'), ('b', C2, Nq, '--')):
         gid = gsel(rM, 'grid', axis=axn, T=[2.0])[0]
@@ -286,28 +289,29 @@ def fig4():
                       lin_par=np.interp([1.0, 1.5, 3.0, 6.0], Bq, Mq).tolist(), model_c=mod['c'].tolist(),
                       model_a=mod['a'].tolist(), model_b=mod['b'].tolist())
     a.set_xlim(0, 7.2); a.set_ylim(0, 8.2); a.set_xlabel('B applied (T)'); a.set_ylabel('M (μB / Gd)')
-    a.legend(fontsize=7.5, loc='lower right'); a.text(0.04, 0.93, '2 K', transform=a.transAxes, fontsize=7.5)
+    a.legend(fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.24), ncol=2, handlelength=1.4, columnspacing=0.9, borderaxespad=0)
+    a.text(0.04, 0.93, '2 K', transform=a.transAxes, fontsize=8.5)
     panel_label(a, 'a')
     # (b) 0.4 K along c* (and a), M / M_sat
     b = ax[1]
     B, M = dig('Fig3F_M_0p4K.csv'); s = B <= 5
-    b.plot(B[s][::2], M[s][::2] / MSAT, 'o', ms=2.4, mfc='none', mec=DATA, mew=0.6, label='Lin Fig. 3F, 0.4 K')
+    b.plot(B[s][::2], M[s][::2] / MSAT, 'o', ms=2.4, mfc='none', mec=DATA, mew=0.6, label='measured, 0.4 K')
     gT = gsel(rM, 'grid', axis='c', T=[0.2, 0.4, 0.8, 1.2, 1.6])[0]
     B4, m4, _ = grid_curve(rM, gT, 0.4, (m_, me_))
     b.plot(Bapp(B4, m4, Np), m4, '-', color=C1, lw=1.2, label='model ∥ c*, 0.4 K')
     mPT = np.array([np.exp(np.interp(np.log(0.4), np.log(Tc), np.log(np.maximum(MG[i], 1e-9)))) if i else 0.0
                     for i in range(len(BINT))])
-    b.plot(Bapp(BINT, mPT, Np), mPT, 'o', ms=3.0, mfc=C1, mec='white', mew=0.5, label='model, parallel tempering')
+    b.plot(Bapp(BINT, mPT, Np), mPT, 'o', ms=3.0, mfc=C1, mec='white', mew=0.5, label='model, tempering')
     OUT['M0p4K_PT'] = dict(B_int=BINT.tolist(), B_app_SC=Bapp(BINT, mPT, Np).tolist(), B_app_S=Bapp(BINT, mPT, Np, 'S').tolist(), m=mPT.tolist())
     g0c = gsel(rM, 'grid', axis='c', T=[0.05])[0]
     B0, m0, _ = grid_curve(rM, g0c, 0.05, (m_, me_))
-    b.plot(Bapp(B0, m0, Np, 'S'), m0, '-', color=C4, lw=0.9, alpha=0.85, label='model ∥ c*, T → 0 (S)')
+    b.plot(Bapp(B0, m0, Np, 'S'), m0, '-', color=C4, lw=0.9, alpha=0.85, label='model, T → 0 (S)')
     gTa = gsel(rM, 'grid', axis='a', T=[0.4, 1.2])[0]
     Ba, ma, _ = grid_curve(rM, gTa, 0.4, (m_, me_))
     b.plot(Bapp(Ba, ma, Nq), ma, '-', color=C2, lw=1.1, label='model ∥ a, 0.4 K')
     b.axhline(1 / 3, color=INK2, lw=0.6, ls=':')
     b.set_xlim(0, 5); b.set_ylim(0, 1.04); b.set_xlabel('B applied (T)'); b.set_ylabel(r'$M/M_\mathrm{sat}$')
-    b.legend(fontsize=7.5, loc='upper left', bbox_to_anchor=(1.01, 1.0), borderaxespad=0); panel_label(b, 'b')
+    b.legend(fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.24), ncol=2, handlelength=1.4, columnspacing=0.9, borderaxespad=0); panel_label(b, 'b')
     # same-tolerance plateau bands at 0.4 K: Lin's curve and the model (S_C), |m - 1/3| < 0.02 and 0.03
     _o = np.argsort(B); _Bl, _ml = B[_o], M[_o] / MSAT
     bands = {}
@@ -342,7 +346,7 @@ def fig4():
 
 # ------------------------------------------------------------------------------------------------ Fig. 5: phase diagram
 def fig5():
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw=dict(wspace=0.45, width_ratios=[1.3, 1]))
+    fig, ax = plt.subplots(1, 2, figsize=(6.2, 2.6), gridspec_kw=dict(wspace=0.5, width_ratios=[1.3, 1]))
     a = ax[0]
     oz, oze = rM.mean('Oz2')
     OZ = np.zeros_like(SG)
@@ -353,8 +357,8 @@ def fig5():
     Zmap = np.array([at_applied(b, Np, Q=np.sqrt(np.maximum(OZ, 0))) for b in Bgrid]).T
     Tm = (Tc <= 2.6) & (Tc >= 0.2)
     im = a.pcolormesh(Bgrid, Tc[Tm], Zmap[Tm], shading='auto', cmap='Blues', vmin=0, vmax=1, rasterized=True)
-    cb = fig.colorbar(im, ax=a, fraction=0.05, pad=0.02); cb.set_label(r'model $O_z$ (rms)', fontsize=7)
-    cb.ax.tick_params(labelsize=6.5)
+    cb = fig.colorbar(im, ax=a, fraction=0.05, pad=0.02); cb.set_label(r'model $O_z$ (rms)', fontsize=8.5)
+    cb.ax.tick_params(labelsize=8.5)
     # principal C(T) maximum per ladder field (T > 0.45 K), mapped to applied field
     pts = []
     for i, b in enumerate(BINT):
@@ -368,49 +372,50 @@ def fig5():
     a.plot(pts[:, 0], pts[:, 1], 's', ms=3.4, mfc=C4, mec='white', mew=0.5, label='model, C(T) maximum')
     import pandas as pd
     df = pd.read_csv(DIG + '/Fig2D_boundary_points.csv', comment='#')
-    a.plot(df['B_T_mean'], df['T_K_mean'], '*', ms=5.5, mfc='white', mec=INK, mew=0.6, label='Lin Fig. 2D')
-    a.axhline(0.9, color=INK2, lw=0.6, ls='--'); a.text(5.4, 0.94, '0.9 K', fontsize=7.5, color=INK2, ha='right')
+    a.plot(df['B_T_mean'], df['T_K_mean'], '*', ms=5.5, mfc='white', mec=INK, mew=0.6, label=r'measured $C_p/T$ peaks')
+    a.axhline(0.9, color=INK2, lw=0.6, ls='--'); a.text(5.4, 0.94, '0.9 K', fontsize=8.5, color=INK2, ha='right')
     a.set_xlim(0, 5.5); a.set_ylim(0.2, 2.6); a.set_xlabel('B⊥ applied (T)'); a.set_ylabel('T (K)')
-    a.legend(fontsize=7.5, loc='upper right', framealpha=0.85); panel_label(a, 'a')
+    a.legend(fontsize=8.5, loc='upper right', framealpha=0.85); panel_label(a, 'a')
     OUT['phase_model_pts'] = pts.tolist()
     # (b) order parameters at 0.4 K vs field from the finite-T grid
     b = ax[1]
     gT = gsel(rM, 'grid', axis='c', T=[0.2, 0.4, 0.8, 1.2, 1.6])[0]
     for T, ls in ((0.4, '-'), (1.2, '--')):
-        for op, col, lab in (('Oz', C1, r'$O_z$'), ('Oxyl', C2, r'$O_{xy}$ (per layer)')):
+        for op, col, lab in (('Oz', C1, r'$O_z$'), ('Oxyl', C2, r'$O_{xy}$')):
             v, ve = rM.mean(op + '2')
             Bx, y, _ = grid_curve(rM, gT, T, (v, ve))
             _, mx, _ = grid_curve(rM, gT, T, (m_, me_))
             b.plot(Bapp(Bx, mx, Np), np.sqrt(np.maximum(y, 0)), ls, color=col, lw=1.2 if T < 1 else 0.9, label=f'{lab}, {T:g} K')
     b.set_xlim(0, 5.5); b.set_ylim(0, 1); b.set_xlabel('B⊥ applied (T)'); b.set_ylabel('order parameter (rms)')
-    b.legend(fontsize=7.5, loc='center right'); panel_label(b, 'b')
+    b.legend(fontsize=8, loc='center right', bbox_to_anchor=(1.04, 0.47), handlelength=1.2, handletextpad=0.4, labelspacing=0.3); panel_label(b, 'b')
     save(fig, 'fig5_phase')
 
 
 # ------------------------------------------------------------------------------------------------ Fig. 6: entropy, isentropes, dS
 def fig6():
-    fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.75), gridspec_kw=dict(wspace=0.42))
+    fig, ax = plt.subplots(1, 3, figsize=(6.2, 2.8), gridspec_kw=dict(wspace=0.6))
+    MK = {0: 'o', 3: 's', 5: '^', 7: 'D', 9: 'v'}     # marker per field (identity not by colour alone)
     TLO = 0.5
     a = ax[0]
     cols = {0: C1, 3: C3, 5: C4, 7: C2, 9: C5}
     SL = {}
     for b in (0, 3, 5, 7, 9):
         T, S = dig(f'FigS10_S_{b}T.csv')
-        a.plot(T[::2], S[::2], 'o', ms=2.2, mfc='none', mec=cols[b], mew=0.5)
+        a.plot(T[::2], S[::2], MK[b], ms=2.4, mfc='none', mec=cols[b], mew=0.5)
         sc_ = at_applied(float(b), Np, Q=SQ) if b > 0 else SQ[0]
         sq_ = at_applied(float(b), Np, Q=SQc) if b > 0 else SQc[0]
         ok = np.isfinite(sq_) & (Tc <= 5.2) & (Tc >= TLO)
         okw = ok & (Tc >= 0.9)                       # corrected curve only inside the validity window
-        a.plot(Tc[okw], R * sq_[okw], '-', color=cols[b], lw=1.2, label=f'{b} T')
+        a.plot(Tc[okw], R * sq_[okw], '-', color=cols[b], lw=1.2, marker=MK[b], ms=3.2, mfc='none', markevery=[0], label=f'{b} T')
         a.plot(Tc[ok], R * sc_[ok], ':', color=cols[b], lw=0.9)
         if SQclo is not None and b >= 5:             # order-1/S band of the correction (spin-7/2 spectrum), 0.9-2.5 K
             sl_ = at_applied(float(b), Np, Q=SQclo); okb = okw & np.isfinite(sl_) & (Tc <= 2.5)
             a.fill_between(Tc[okb], R * sl_[okb], R * sq_[okb], color=cols[b], alpha=0.22, lw=0)
         SL[b] = dict(T=Tc[ok].tolist(), S=(R * sq_[ok]).tolist(), S_cl=(R * sc_[ok]).tolist(), lin_T=T.tolist(), lin_S=S.tolist())
-    a.axhline(R * np.log(8), color=INK2, lw=0.6, ls='--'); a.text(0.1, R * np.log(8) + 0.3, 'R ln 8', fontsize=7.5, color=INK2)
+    a.axhline(R * np.log(8), color=INK2, lw=0.6, ls='--'); a.text(4.95, R * np.log(8) + 0.3, 'R ln 8', fontsize=8.5, color=INK2, ha='right')
     a.axvline(0.9, color=INK2, lw=0.6, ls='--')
     a.set_xlim(0, 5); a.set_ylim(-1.0, 19); a.axhline(0, color=INK2, lw=0.5); a.set_xlabel('T (K)'); a.set_ylabel('S (J mol⁻¹ K⁻¹)')
-    a.legend(fontsize=7.5, loc='lower center', bbox_to_anchor=(0.55, 1.0), ncol=3, columnspacing=0.8, handlelength=1.3, frameon=False); panel_label(a, 'a')
+    a.legend(fontsize=8.5, loc='lower center', bbox_to_anchor=(0.55, 1.0), ncol=3, columnspacing=0.8, handlelength=1.3, frameon=False); panel_label(a, 'a')
     OUT['S_curves'] = SL
     OUT['S_dev'] = {str(b): {f'{t:g}K': dict(lin=float(np.interp(t, SL[b]['lin_T'], SL[b]['lin_S'])),
                                               model_q=float(np.interp(t, SL[b]['T'], SL[b]['S'])),
@@ -424,10 +429,10 @@ def fig6():
     iso = []
     for k, f in enumerate(picks):
         B, T = dig(f.split('/')[-1])
-        col = [C1, C2, C3, C4][k]
-        b.plot(B[::4], T[::4], 'o', ms=1.8, mfc='none', mec=col, mew=0.45)
+        col = ['#3b0f4f', '#6d2a7f', '#a0529f', '#cf8cc4'][k]   # sequential ramp: starting temperature, not field
+        b.plot(B[::4], T[::4], ['o', 's', '^', 'D'][k], ms=2.0, mfc='none', mec=col, mew=0.45)
         Bi, Ti = B[np.argmax(B)], T[np.argmax(B)]
-        b.text(Bi + 0.12, Ti, f'{Ti:.2f} K', fontsize=7.2, color=col, va='center')
+        b.text(Bi + 0.15, Ti, f'{Ti:.2f} K', fontsize=8, color=col, va='center')
         rec = dict(Ti=float(Ti), Bi=float(Bi))
         for Q, ls, lw, key in ((SQc, '-', 1.1, 'q'), (SQ, ':', 0.9, 'cl')):
             Si = np.interp(np.log(Ti), np.log(Tc), at_applied(Bi, Np, Q=Q))
@@ -446,8 +451,7 @@ def fig6():
         iso.append(rec)
     OUT['isentropes'] = iso
     b.axhline(0.9, color=INK2, lw=0.6, ls='--')
-    b.set_xlim(0, 8.4); b.set_xticks(range(0, 8)); b.set_ylim(0, 2.9); b.set_xlabel('B⊥ applied (T)'); b.set_ylabel('T (K)')
-    b.text(0.03, 0.97, 'symbols: ADR, Lin Fig. 4E\nlines: model isentropes', transform=b.transAxes, fontsize=7.5, va='top', color=INK2)
+    b.set_xlim(0, 9.6); b.set_xticks(range(0, 8, 2)); b.set_ylim(0, 2.9); b.set_xlabel('B⊥ applied (T)'); b.set_ylabel('T (K)')
     panel_label(b, 'b')
     # (c) -dS(T; B_i -> 0) = S(T, 0) - S(T, B_i) vs Lin SI Fig. S12 (B_f = 0)
     c = ax[2]
@@ -455,11 +459,11 @@ def fig6():
     for bi in (3, 5, 7, 9):
         col = cols[bi]
         T, y = dig(f'FigS12_dS_Bi{bi}T.csv')
-        c.plot(T[::2], y[::2], 'o', ms=2.2, mfc='none', mec=col, mew=0.5)
+        c.plot(T[::2], y[::2], MK[bi], ms=2.4, mfc='none', mec=col, mew=0.5)
         dq = R * (SQc[0] - at_applied(float(bi), Np, Q=SQc)); dc = R * (SQ[0] - at_applied(float(bi), Np, Q=SQ))
         ok = np.isfinite(dq) & (Tc <= 5.2) & (Tc >= TLO)
         okw = ok & (Tc >= 0.9)
-        c.plot(Tc[okw], dq[okw], '-', color=col, lw=1.1, label=f'{bi} T')
+        c.plot(Tc[okw], dq[okw], '-', color=col, lw=1.1, marker=MK[bi], ms=3.2, mfc='none', markevery=[0], label=f'{bi} T')
         c.plot(Tc[ok], dc[ok], ':', color=col, lw=0.9)
         if SQclo is not None and bi >= 5:
             dl = R * (SQc[0] - at_applied(float(bi), Np, Q=SQclo)); okb = okw & np.isfinite(dl) & (Tc <= 2.5)
@@ -471,7 +475,7 @@ def fig6():
                      for bi, v in dSm.items()}
     c.axvline(0.9, color=INK2, lw=0.6, ls='--')
     c.set_xlim(0, 5); c.set_xlabel('T (K)'); c.set_ylabel('−ΔS (J mol⁻¹ K⁻¹)')
-    c.legend(fontsize=7.5, loc='lower center', bbox_to_anchor=(0.55, 1.0), ncol=4, columnspacing=0.6, handlelength=1.2, frameon=False)
+    c.legend(fontsize=8.5, loc='lower center', bbox_to_anchor=(0.6, 1.0), ncol=2, columnspacing=0.8, handlelength=1.3, frameon=False)
     panel_label(c, 'c')
     save(fig, 'fig6_entropy')
 
@@ -620,7 +624,7 @@ def dsm_table():
 
 # ------------------------------------------------------------------------------------------------ SI: C(T) in field, branches, sensitivity
 def figS_C():
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.5), gridspec_kw=dict(wspace=0.3))
+    fig, ax = plt.subplots(1, 2, figsize=(6.3, 2.6), gridspec_kw=dict(wspace=0.3))
     for a, fl_, files in ((ax[0], (0.5, 1.0, 1.5), ('Fig2A_0p5T.csv', 'Fig2A_1T.csv', 'Fig2A_1p5T.csv')),
                           (ax[1], (2.0, 3.0, 5.0, 9.0), ('Fig2B_2T.csv', 'Fig2B_3T.csv', 'Fig2B_5T.csv', 'Fig2B_9T.csv'))):
         for (b, f), col in zip(zip(fl_, files), (C1, C2, C3, C4)):
@@ -632,7 +636,7 @@ def figS_C():
             a.plot(Tc[ok], R * Cm[ok], ':', color=col, lw=0.8)
         a.axvline(0.9, color=INK2, lw=0.6, ls='--')
         a.set_xlim(0, 5); a.set_ylim(0, None); a.set_xlabel('T (K)'); a.set_ylabel('C (J mol⁻¹ K⁻¹)')
-        a.legend(fontsize=7.2, title='B⊥ applied', title_fontsize=7.2)
+        a.legend(fontsize=8.5, title='B⊥ applied', title_fontsize=8.5)
     save(fig, 'figS_C_field')
     Cqg = CG + np.gradient(DG, lnT, axis=1); out = {}
     for bb, f in ((0.5, 'Fig2A_0p5T.csv'), (1.0, 'Fig2A_1T.csv'), (1.5, 'Fig2A_1p5T.csv'), (2.0, 'Fig2B_2T.csv'), (3.0, 'Fig2B_3T.csv'), (5.0, 'Fig2B_5T.csv'), (9.0, 'Fig2B_9T.csv')):
@@ -646,7 +650,7 @@ def figS_branches():
     br = one('branch576/pts/main_*')
     if not br: return
     r = A.load(br); m, me = r.m(); e, _ = r.e()
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.5), gridspec_kw=dict(wspace=0.3))
+    fig, ax = plt.subplots(1, 2, figsize=(6.3, 2.6), gridspec_kw=dict(wspace=0.3))
     gl = groups(r)
     hyst = {}
     for gid, g in gl:
@@ -661,7 +665,7 @@ def figS_branches():
         hyst[f'{axn}_{T:g}_{d}'] = dict(B=Bapp(Bs, mm, N).tolist(), m=mm.tolist())
     for a, t in zip(ax, ('B ∥ c*', 'B ∥ a')):
         a.axhline(1 / 3, color=INK2, lw=0.6, ls=':'); a.set_xlabel('B applied (T)'); a.set_ylabel(r'$M/M_\mathrm{sat}$')
-        a.legend(fontsize=7.2); a.set_title(t, fontsize=8)
+        a.legend(fontsize=8.5); a.set_title(t, fontsize=8.5)
     OUT['branches'] = hyst
     save(fig, 'figS_branches')
 
@@ -693,7 +697,7 @@ def sensitivity():
 def figS_si():
     """T -> 0 magnetisation along c* (and a) for the selected point, the neighbouring fit point and the two
     superposition-model single-ion sets; applied field with S scaling and each run's own fitted N_perp."""
-    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.6), gridspec_kw=dict(wspace=0.3))
+    fig, ax = plt.subplots(1, 2, figsize=(6.3, 3.0), gridspec_kw=dict(wspace=0.3))
     data = S2.lin_chi(); res = {}
     runs = [('selected point', ROOT + '/runs/fss1296/pts/main_jpm0.10_thm4.7', C1, '-'),
             ("J'/J = -0.05, Θ = -5.1 K", ROOT + '/runs/fss1296/pts/alt_jpm0.05_thm5.1', C5, '-'),
@@ -708,6 +712,10 @@ def figS_si():
             rr, gg = r, fg.get(key)
             if (gg is None or gg == -1) and key == 't0a' and lab == 'selected point':
                 rr = rM; gg = S2.find_groups(rM).get('t0a'); NN = Nq
+            if (gg is None or gg == -1) and key == 't0a' and lab.startswith("J'/J"):   # in-plane T->0 sweep: 576-spin grid run
+                alt = ROOT + '/runs/stage2_multi/pts/s2_jpm0.05_thm5.1'
+                if os.path.exists(alt + '/results.npz'):
+                    rr = A.load(alt); gg = S2.find_groups(rr).get('t0a'); NN = (1 - S2.score_run(alt, data)['chi']['N_perp']) / 2
             if gg is None or gg == -1:
                 continue
             mmm, _ = rr.m()
@@ -719,9 +727,12 @@ def figS_si():
                                 edges_app_S=sc['edges_app_S'], edges_app_SC=sc['edges_app_SC'])
     for a, t in ((ax[0], 'B ∥ c*, T → 0'), (ax[1], 'B ∥ a, T → 0')):
         a.axhline(1 / 3, color=INK2, lw=0.6, ls=':'); a.set_xlim(0, 4); a.set_ylim(0, 1.0)
-        a.set_xlabel('B applied (T), S scaling'); a.set_ylabel(r'$M/M_\mathrm{sat}$'); a.text(0.04, 0.92, t, transform=a.transAxes, fontsize=7)
-    ax[0].axvline(1.1, color=DATA, lw=0.8, ls='--'); ax[0].text(1.13, 0.05, r'$B_{c1}$', fontsize=7, color=DATA)
-    ax[0].legend(fontsize=7.5, loc='lower right')
+        a.set_xlabel('B applied (T), S scaling'); a.set_ylabel(r'$M/M_\mathrm{sat}$'); a.text(0.04, 0.92, t, transform=a.transAxes, fontsize=8.5)
+    ax[0].axvline(1.1, color=DATA, lw=0.8, ls='--'); ax[0].text(1.15, 0.05, r'$B_{c1}$', fontsize=8.5, color=DATA)
+    h, l = ax[0].get_legend_handles_labels()
+    fig.subplots_adjust(bottom=0.27)
+    fig.legend(h, l, loc='lower center', ncol=4, fontsize=8, handlelength=1.6, columnspacing=1.0, frameon=False,
+               bbox_to_anchor=(0.5, -0.02))
     save(fig, 'figS_singleion')
     OUT['figS_si'] = res
 
