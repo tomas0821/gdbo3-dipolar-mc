@@ -1,0 +1,430 @@
+{
+ "config": {
+  "tag": "fss1296",
+  "seed": 9090,
+  "lattice": {
+   "kind": "real",
+   "cells": [
+    6,
+    6,
+    3
+   ]
+  },
+  "model": {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "dipolar": true,
+   "scaling": "SC",
+   "ewald": "accurate",
+   "shells": [
+    {
+     "rmin": 6.3,
+     "rmax": 6.9,
+     "in_plane": true,
+     "ratio": 0.0
+    }
+   ]
+  },
+  "sampler": {
+   "block": 96,
+   "n_or": 2,
+   "onsite": "mh",
+   "graph": true
+  },
+  "schedule": {
+   "anneal": 400,
+   "T_hot": 8.0,
+   "equil": 800,
+   "measure": 2400,
+   "meas_every": 2,
+   "pt_every": 5,
+   "block_meas": 100,
+   "checkpoint_every": 500
+  },
+  "replicas": [
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.3,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "main_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "main_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.1,
+      55
+     ]
+    },
+    "point": "main_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "alt_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "alt_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.1,
+      55
+     ]
+    },
+    "point": "alt_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "alt_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "alt_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.1,
+      55
+     ]
+    },
+    "point": "alt_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "model": {
+  "N": 1296,
+  "lattice": "real",
+  "cells": [
+   6,
+   6,
+   3
+  ],
+  "J_mK": 163.74269005847952,
+  "Jp_mK": -24.561403508771928,
+  "zJ": 6,
+  "zJp": 2,
+  "theta_exch": -4.9,
+  "scaling": "SC",
+  "Bsat_cl_T": 4.353443374479149,
+  "ewald": {
+   "alpha": 0.2094567354084099,
+   "n_k": 15972,
+   "n_shifts": 125,
+   "mode": "accurate"
+  },
+  "sublattice": {
+   "phase_residual": 0.025636039265069854,
+   "layers_consistent": true,
+   "proper_colouring": true,
+   "stacking_consistent": true,
+   "Jp_bonds_off_sublattice": 0,
+   "n_Jp": 1296,
+   "counts": [
+    432,
+    432,
+    432
+   ]
+  },
+  "w2_per_spin": 145.64331756393588,
+  "V_A3": 73203.26467561448
+ },
+ "group_models": [
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [
+    0.0
+   ],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.76938185972108,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [
+    0.0
+   ],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.76938185972108,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [
+    0.0
+   ],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.76938185972108,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [
+    0.0
+   ],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 141.0382526926081,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [
+    0.0
+   ],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 141.0382526926081,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [
+    0.0
+   ],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 141.0382526926081,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [
+    0.0
+   ],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 146.16702293526868,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [
+    0.0
+   ],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 146.16702293526868,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [
+    0.0
+   ],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 146.16702293526868,
+   "theta_exch_check": -5.1
+  }
+ ],
+ "hash": "cb56ce028111",
+ "Rn": 737,
+ "sweeps": {
+  "anneal": 400,
+  "equil": 800,
+  "measure": 2400,
+  "n_or": 2
+ },
+ "elapsed_min": 31.16615172624588,
+ "nmeas": 1200,
+ "graph": true,
+ "multi": true
+}

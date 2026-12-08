@@ -1,0 +1,163 @@
+{
+ "config": {
+  "tag": "alt_jpm0.10_thm4.9",
+  "seed": 9090,
+  "lattice": {
+   "kind": "real",
+   "cells": [
+    6,
+    6,
+    3
+   ]
+  },
+  "model": {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "dipolar": true,
+   "scaling": "SC",
+   "ewald": "accurate",
+   "shells": [
+    {
+     "rmin": 6.3,
+     "rmax": 6.9,
+     "in_plane": true,
+     "ratio": 0.0
+    }
+   ]
+  },
+  "sampler": {
+   "block": 96,
+   "n_or": 2,
+   "onsite": "mh",
+   "graph": true
+  },
+  "schedule": {
+   "anneal": 400,
+   "T_hot": 8.0,
+   "equil": 800,
+   "measure": 2400,
+   "meas_every": 2,
+   "pt_every": 5,
+   "block_meas": 100,
+   "checkpoint_every": 500
+  },
+  "replicas": [
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "alt_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "alt_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.1,
+      55
+     ]
+    },
+    "point": "alt_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "model": {
+  "N": 1296,
+  "lattice": "real",
+  "cells": [
+   6,
+   6,
+   3
+  ],
+  "J_mK": 160.9195402298851,
+  "Jp_mK": -16.09195402298851,
+  "zJ": 6,
+  "zJp": 2,
+  "theta_exch": -4.9,
+  "scaling": "SC",
+  "Bsat_cl_T": 4.278384005953647,
+  "ewald": {
+   "alpha": 0.2094567354084099,
+   "n_k": 15972,
+   "n_shifts": 125,
+   "mode": "accurate"
+  },
+  "sublattice": {
+   "phase_residual": 0.025636039265069854,
+   "layers_consistent": true,
+   "proper_colouring": true,
+   "stacking_consistent": true,
+   "Jp_bonds_off_sublattice": 0,
+   "n_Jp": 1296,
+   "counts": [
+    432,
+    432,
+    432
+   ]
+  },
+  "w2_per_spin": 145.64331756393588,
+  "V_A3": 73203.26467561448
+ },
+ "elapsed_min": 31.16615172624588,
+ "nmeas": 1200,
+ "parent": "/home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/fss1296",
+ "multi_split": true
+}

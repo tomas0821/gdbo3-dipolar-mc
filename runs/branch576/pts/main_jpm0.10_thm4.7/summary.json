@@ -1,0 +1,226 @@
+{
+ "config": {
+  "tag": "main_jpm0.10_thm4.7",
+  "seed": 777,
+  "lattice": {
+   "kind": "real",
+   "cells": [
+    4,
+    4,
+    3
+   ]
+  },
+  "model": {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "dipolar": true,
+   "scaling": "SC",
+   "ewald": "accurate",
+   "shells": [
+    {
+     "rmin": 6.3,
+     "rmax": 6.9,
+     "in_plane": true,
+     "ratio": 0.0
+    }
+   ]
+  },
+  "sampler": {
+   "block": 96,
+   "n_or": 2,
+   "onsite": "mh",
+   "graph": true
+  },
+  "schedule": {
+   "anneal": 400,
+   "T_hot": 8.0,
+   "equil": 800,
+   "measure": 2000,
+   "meas_every": 2,
+   "pt_every": 5,
+   "block_meas": 100,
+   "checkpoint_every": 500
+  },
+  "replicas": [
+   {
+    "kind": "branch",
+    "direction": "up",
+    "T": 0.4,
+    "axis": "c",
+    "b": {
+     "lin": [
+      0.02,
+      1.0,
+      50
+     ]
+    },
+    "stage_sweeps": 160,
+    "copies": 4,
+    "point": "main_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "branch",
+    "direction": "up",
+    "T": 0.4,
+    "axis": "a",
+    "b": {
+     "lin": [
+      0.02,
+      1.0,
+      50
+     ]
+    },
+    "stage_sweeps": 160,
+    "copies": 2,
+    "point": "main_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "branch",
+    "direction": "up",
+    "T": 0.15,
+    "axis": "c",
+    "b": {
+     "lin": [
+      0.02,
+      1.0,
+      50
+     ]
+    },
+    "stage_sweeps": 160,
+    "copies": 2,
+    "point": "main_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "branch",
+    "direction": "down",
+    "T": 0.4,
+    "axis": "c",
+    "b": {
+     "lin": [
+      0.02,
+      1.0,
+      50
+     ]
+    },
+    "stage_sweeps": 160,
+    "copies": 4,
+    "point": "main_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "branch",
+    "direction": "down",
+    "T": 0.4,
+    "axis": "a",
+    "b": {
+     "lin": [
+      0.02,
+      1.0,
+      50
+     ]
+    },
+    "stage_sweeps": 160,
+    "copies": 2,
+    "point": "main_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "branch",
+    "direction": "down",
+    "T": 0.15,
+    "axis": "c",
+    "b": {
+     "lin": [
+      0.02,
+      1.0,
+      50
+     ]
+    },
+    "stage_sweeps": 160,
+    "copies": 2,
+    "point": "main_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1,
+     "shell_ratios": [
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "model": {
+  "N": 576,
+  "lattice": "real",
+  "cells": [
+   4,
+   4,
+   3
+  ],
+  "J_mK": 154.35139573070612,
+  "Jp_mK": -15.435139573070613,
+  "zJ": 6,
+  "zJp": 2,
+  "theta_exch": -4.700000000000001,
+  "scaling": "SC",
+  "Bsat_cl_T": 4.103756087343295,
+  "ewald": {
+   "alpha": 0.21110407430863415,
+   "n_k": 7234,
+   "n_shifts": 125,
+   "mode": "accurate"
+  },
+  "sublattice": {
+   "phase_residual": 0.025636039265068522,
+   "layers_consistent": true,
+   "proper_colouring": true,
+   "stacking_consistent": true,
+   "Jp_bonds_off_sublattice": 0,
+   "n_Jp": 576,
+   "counts": [
+    192,
+    192,
+    192
+   ]
+  },
+  "w2_per_spin": 145.39137749259052,
+  "V_A3": 32534.784300273142
+ },
+ "elapsed_min": 34.8199204881986,
+ "nmeas": 4080,
+ "parent": "/home/tomas/research-current/gdbo3-dipolar-heisenberg-mc-magnetocaloric/runs/branch576",
+ "multi_split": true
+}
