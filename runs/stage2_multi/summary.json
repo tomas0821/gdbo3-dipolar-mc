@@ -1,0 +1,5203 @@
+{
+ "config": {
+  "tag": "stage2_multi",
+  "_doc": "Stage-2 fit grid, all points in one multi-model process (mc/multi.py); per-point groups carry point/model keys; split into runs/<tag>/pts/<point>/ after the run.",
+  "seed": 2026,
+  "lattice": {
+   "kind": "real",
+   "cells": [
+    4,
+    4,
+    3
+   ]
+  },
+  "model": {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "dipolar": true,
+   "scaling": "SC",
+   "ewald": "accurate"
+  },
+  "sampler": {
+   "block": 96,
+   "n_or": 2,
+   "onsite": "mh",
+   "graph": true
+  },
+  "schedule": {
+   "anneal": 400,
+   "T_hot": 8.0,
+   "equil": 800,
+   "measure": 2000,
+   "meas_every": 2,
+   "pt_every": 5,
+   "block_meas": 100,
+   "checkpoint_every": 500
+  },
+  "replicas": [
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.40_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.40_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.40_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.40_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.40_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.40_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.40_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.40_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.40_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.40_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.40_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.40_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.40_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.40_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.40_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.40_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.40_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.40_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.40_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.40_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.40_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.4
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.30_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.30_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.30_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.30_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.30_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.30_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.30_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.30_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.30_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.30_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.30_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.30_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.30_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.30_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.30_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.30_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.30_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.30_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.30_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.30_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.30_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.3
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.20_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.20_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.20_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.20_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.20_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.20_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.20_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.20_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.20_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.20_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.20_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.20_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.20_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.20_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.20_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.20_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.20_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.20_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.20_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.20_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.20_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.2
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.15_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.15_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.15_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.15_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.15_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.15_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.15_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.15_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.15_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.15_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.15_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.15_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.15_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.15_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.15_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.15_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.15_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.15_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.15_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.15_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.15_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.15
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.10_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.10_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.10_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.10_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.10_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.10_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.10_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.10_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.10_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.1
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpm0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": -0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpp0.00_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpp0.00_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpp0.00_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpp0.00_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.00_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.00_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.00_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpp0.00_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpp0.00_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpp0.00_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpp0.00_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.00_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.00_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.00_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpp0.00_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpp0.00_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpp0.00_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpp0.00_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.00_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.00_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.00_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.0
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpp0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpp0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpp0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpp0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.05_thm4.7",
+    "model": {
+     "theta_exch": -4.7,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpp0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpp0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpp0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpp0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.05_thm4.9",
+    "model": {
+     "theta_exch": -4.9,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "geom": [
+      1.8,
+      45.0,
+      24
+     ]
+    },
+    "pt": true,
+    "copies": 4,
+    "point": "s2_jpp0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "tladder",
+    "B": 0.0,
+    "axis": "c",
+    "T": {
+     "dlnT": [
+      0.9,
+      3.0,
+      0.025
+     ],
+     "list": [
+      3.4,
+      4.0,
+      4.8,
+      5.8,
+      7.0,
+      8.5,
+      10.3
+     ]
+    },
+    "pt": true,
+    "copies": 2,
+    "point": "s2_jpp0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.04,
+      0.9,
+      44
+     ]
+    },
+    "copies": 2,
+    "point": "s2_jpp0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     0.05
+    ],
+    "b": {
+     "lin": [
+      0.05,
+      0.9,
+      18
+     ]
+    },
+    "point": "s2_jpp0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "c",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "a",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.05
+    }
+   },
+   {
+    "kind": "grid",
+    "axis": "b",
+    "T": [
+     2.0
+    ],
+    "b": {
+     "lin": [
+      0.02,
+      1.7,
+      30
+     ]
+    },
+    "point": "s2_jpp0.05_thm5.1",
+    "model": {
+     "theta_exch": -5.1,
+     "jp_over_j": 0.05
+    }
+   }
+  ]
+ },
+ "model": {
+  "N": 576,
+  "lattice": "real",
+  "cells": [
+   4,
+   4,
+   3
+  ],
+  "J_mK": 163.74269005847952,
+  "Jp_mK": -24.561403508771928,
+  "zJ": 6,
+  "zJp": 2,
+  "theta_exch": -4.9,
+  "scaling": "SC",
+  "Bsat_cl_T": 4.353443374479149,
+  "ewald": {
+   "alpha": 0.21110407430863415,
+   "n_k": 7234,
+   "n_shifts": 125,
+   "mode": "accurate"
+  },
+  "sublattice": {
+   "phase_residual": 0.025636039265068522,
+   "layers_consistent": true,
+   "proper_colouring": true,
+   "stacking_consistent": true,
+   "Jp_bonds_off_sublattice": 0,
+   "n_Jp": 576,
+   "counts": [
+    192,
+    192,
+    192
+   ]
+  },
+  "w2_per_spin": 145.39137749259052,
+  "V_A3": 32534.784300273142
+ },
+ "group_models": [
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.17216117216117216,
+   "Jp": -0.06886446886446887,
+   "Bsat_cl": 4.577266405113674,
+   "w2_per_spin": 164.19651482583282,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.17216117216117216,
+   "Jp": -0.06886446886446887,
+   "Bsat_cl": 4.577266405113674,
+   "w2_per_spin": 164.19651482583282,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.17216117216117216,
+   "Jp": -0.06886446886446887,
+   "Bsat_cl": 4.577266405113674,
+   "w2_per_spin": 164.19651482583282,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.17216117216117216,
+   "Jp": -0.06886446886446887,
+   "Bsat_cl": 4.577266405113674,
+   "w2_per_spin": 164.19651482583282,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.17216117216117216,
+   "Jp": -0.06886446886446887,
+   "Bsat_cl": 4.577266405113674,
+   "w2_per_spin": 164.19651482583282,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.17216117216117216,
+   "Jp": -0.06886446886446887,
+   "Bsat_cl": 4.577266405113674,
+   "w2_per_spin": 164.19651482583282,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.17216117216117216,
+   "Jp": -0.06886446886446887,
+   "Bsat_cl": 4.577266405113674,
+   "w2_per_spin": 164.19651482583282,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1794871794871795,
+   "Jp": -0.0717948717948718,
+   "Bsat_cl": 4.772043698948298,
+   "w2_per_spin": 176.29477289326906,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1794871794871795,
+   "Jp": -0.0717948717948718,
+   "Bsat_cl": 4.772043698948298,
+   "w2_per_spin": 176.29477289326906,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1794871794871795,
+   "Jp": -0.0717948717948718,
+   "Bsat_cl": 4.772043698948298,
+   "w2_per_spin": 176.29477289326906,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1794871794871795,
+   "Jp": -0.0717948717948718,
+   "Bsat_cl": 4.772043698948298,
+   "w2_per_spin": 176.29477289326906,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1794871794871795,
+   "Jp": -0.0717948717948718,
+   "Bsat_cl": 4.772043698948298,
+   "w2_per_spin": 176.29477289326906,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1794871794871795,
+   "Jp": -0.0717948717948718,
+   "Bsat_cl": 4.772043698948298,
+   "w2_per_spin": 176.29477289326906,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1794871794871795,
+   "Jp": -0.0717948717948718,
+   "Bsat_cl": 4.772043698948298,
+   "w2_per_spin": 176.29477289326906,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1868131868131868,
+   "Jp": -0.07472527472527472,
+   "Bsat_cl": 4.966820992782922,
+   "w2_per_spin": 188.89788303171113,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1868131868131868,
+   "Jp": -0.07472527472527472,
+   "Bsat_cl": 4.966820992782922,
+   "w2_per_spin": 188.89788303171113,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1868131868131868,
+   "Jp": -0.07472527472527472,
+   "Bsat_cl": 4.966820992782922,
+   "w2_per_spin": 188.89788303171113,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1868131868131868,
+   "Jp": -0.07472527472527472,
+   "Bsat_cl": 4.966820992782922,
+   "w2_per_spin": 188.89788303171113,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1868131868131868,
+   "Jp": -0.07472527472527472,
+   "Bsat_cl": 4.966820992782922,
+   "w2_per_spin": 188.89788303171113,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1868131868131868,
+   "Jp": -0.07472527472527472,
+   "Bsat_cl": 4.966820992782922,
+   "w2_per_spin": 188.89788303171113,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.4,
+   "shell_ratios": [],
+   "J": 0.1868131868131868,
+   "Jp": -0.07472527472527472,
+   "Bsat_cl": 4.966820992782922,
+   "w2_per_spin": 188.89788303171113,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1657848324514991,
+   "Jp": -0.04973544973544973,
+   "Bsat_cl": 4.407738019739093,
+   "w2_per_spin": 151.19812560821285,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1657848324514991,
+   "Jp": -0.04973544973544973,
+   "Bsat_cl": 4.407738019739093,
+   "w2_per_spin": 151.19812560821285,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1657848324514991,
+   "Jp": -0.04973544973544973,
+   "Bsat_cl": 4.407738019739093,
+   "w2_per_spin": 151.19812560821285,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1657848324514991,
+   "Jp": -0.04973544973544973,
+   "Bsat_cl": 4.407738019739093,
+   "w2_per_spin": 151.19812560821285,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1657848324514991,
+   "Jp": -0.04973544973544973,
+   "Bsat_cl": 4.407738019739093,
+   "w2_per_spin": 151.19812560821285,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1657848324514991,
+   "Jp": -0.04973544973544973,
+   "Bsat_cl": 4.407738019739093,
+   "w2_per_spin": 151.19812560821285,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1657848324514991,
+   "Jp": -0.04973544973544973,
+   "Bsat_cl": 4.407738019739093,
+   "w2_per_spin": 151.19812560821285,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1728395061728395,
+   "Jp": -0.05185185185185185,
+   "Bsat_cl": 4.595301339727991,
+   "w2_per_spin": 162.1666006381737,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1728395061728395,
+   "Jp": -0.05185185185185185,
+   "Bsat_cl": 4.595301339727991,
+   "w2_per_spin": 162.1666006381737,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1728395061728395,
+   "Jp": -0.05185185185185185,
+   "Bsat_cl": 4.595301339727991,
+   "w2_per_spin": 162.1666006381737,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1728395061728395,
+   "Jp": -0.05185185185185185,
+   "Bsat_cl": 4.595301339727991,
+   "w2_per_spin": 162.1666006381737,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1728395061728395,
+   "Jp": -0.05185185185185185,
+   "Bsat_cl": 4.595301339727991,
+   "w2_per_spin": 162.1666006381737,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1728395061728395,
+   "Jp": -0.05185185185185185,
+   "Bsat_cl": 4.595301339727991,
+   "w2_per_spin": 162.1666006381737,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.1728395061728395,
+   "Jp": -0.05185185185185185,
+   "Bsat_cl": 4.595301339727991,
+   "w2_per_spin": 162.1666006381737,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.17989417989417986,
+   "Jp": -0.05396825396825396,
+   "Bsat_cl": 4.782864659716887,
+   "w2_per_spin": 173.5928534459123,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.17989417989417986,
+   "Jp": -0.05396825396825396,
+   "Bsat_cl": 4.782864659716887,
+   "w2_per_spin": 173.5928534459123,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.17989417989417986,
+   "Jp": -0.05396825396825396,
+   "Bsat_cl": 4.782864659716887,
+   "w2_per_spin": 173.5928534459123,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.17989417989417986,
+   "Jp": -0.05396825396825396,
+   "Bsat_cl": 4.782864659716887,
+   "w2_per_spin": 173.5928534459123,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.17989417989417986,
+   "Jp": -0.05396825396825396,
+   "Bsat_cl": 4.782864659716887,
+   "w2_per_spin": 173.5928534459123,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.17989417989417986,
+   "Jp": -0.05396825396825396,
+   "Bsat_cl": 4.782864659716887,
+   "w2_per_spin": 173.5928534459123,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.3,
+   "shell_ratios": [],
+   "J": 0.17989417989417986,
+   "Jp": -0.05396825396825396,
+   "Bsat_cl": 4.782864659716887,
+   "w2_per_spin": 173.5928534459123,
+   "theta_exch_check": -5.099999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.15986394557823133,
+   "Jp": -0.031972789115646265,
+   "Bsat_cl": 4.250318804748413,
+   "w2_per_spin": 140.4286244744261,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.15986394557823133,
+   "Jp": -0.031972789115646265,
+   "Bsat_cl": 4.250318804748413,
+   "w2_per_spin": 140.4286244744261,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.15986394557823133,
+   "Jp": -0.031972789115646265,
+   "Bsat_cl": 4.250318804748413,
+   "w2_per_spin": 140.4286244744261,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.15986394557823133,
+   "Jp": -0.031972789115646265,
+   "Bsat_cl": 4.250318804748413,
+   "w2_per_spin": 140.4286244744261,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.15986394557823133,
+   "Jp": -0.031972789115646265,
+   "Bsat_cl": 4.250318804748413,
+   "w2_per_spin": 140.4286244744261,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.15986394557823133,
+   "Jp": -0.031972789115646265,
+   "Bsat_cl": 4.250318804748413,
+   "w2_per_spin": 140.4286244744261,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.15986394557823133,
+   "Jp": -0.031972789115646265,
+   "Bsat_cl": 4.250318804748413,
+   "w2_per_spin": 140.4286244744261,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.1666666666666667,
+   "Jp": -0.03333333333333335,
+   "Bsat_cl": 4.431183434737707,
+   "w2_per_spin": 150.46104508261826,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.1666666666666667,
+   "Jp": -0.03333333333333335,
+   "Bsat_cl": 4.431183434737707,
+   "w2_per_spin": 150.46104508261826,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.1666666666666667,
+   "Jp": -0.03333333333333335,
+   "Bsat_cl": 4.431183434737707,
+   "w2_per_spin": 150.46104508261826,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.1666666666666667,
+   "Jp": -0.03333333333333335,
+   "Bsat_cl": 4.431183434737707,
+   "w2_per_spin": 150.46104508261826,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.1666666666666667,
+   "Jp": -0.03333333333333335,
+   "Bsat_cl": 4.431183434737707,
+   "w2_per_spin": 150.46104508261826,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.1666666666666667,
+   "Jp": -0.03333333333333335,
+   "Bsat_cl": 4.431183434737707,
+   "w2_per_spin": 150.46104508261826,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.1666666666666667,
+   "Jp": -0.03333333333333335,
+   "Bsat_cl": 4.431183434737707,
+   "w2_per_spin": 150.46104508261826,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.17346938775510204,
+   "Jp": -0.03469387755102041,
+   "Bsat_cl": 4.6120480647269995,
+   "w2_per_spin": 160.91224120101444,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.17346938775510204,
+   "Jp": -0.03469387755102041,
+   "Bsat_cl": 4.6120480647269995,
+   "w2_per_spin": 160.91224120101444,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.17346938775510204,
+   "Jp": -0.03469387755102041,
+   "Bsat_cl": 4.6120480647269995,
+   "w2_per_spin": 160.91224120101444,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.17346938775510204,
+   "Jp": -0.03469387755102041,
+   "Bsat_cl": 4.6120480647269995,
+   "w2_per_spin": 160.91224120101444,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.17346938775510204,
+   "Jp": -0.03469387755102041,
+   "Bsat_cl": 4.6120480647269995,
+   "w2_per_spin": 160.91224120101444,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.17346938775510204,
+   "Jp": -0.03469387755102041,
+   "Bsat_cl": 4.6120480647269995,
+   "w2_per_spin": 160.91224120101444,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.2,
+   "shell_ratios": [],
+   "J": 0.17346938775510204,
+   "Jp": -0.03469387755102041,
+   "Bsat_cl": 4.6120480647269995,
+   "w2_per_spin": 160.91224120101444,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.15705931495405182,
+   "Jp": -0.023558897243107772,
+   "Bsat_cl": 4.175751808173879,
+   "w2_per_spin": 135.76436137306362,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.15705931495405182,
+   "Jp": -0.023558897243107772,
+   "Bsat_cl": 4.175751808173879,
+   "w2_per_spin": 135.76436137306362,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.15705931495405182,
+   "Jp": -0.023558897243107772,
+   "Bsat_cl": 4.175751808173879,
+   "w2_per_spin": 135.76436137306362,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.15705931495405182,
+   "Jp": -0.023558897243107772,
+   "Bsat_cl": 4.175751808173879,
+   "w2_per_spin": 135.76436137306362,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.15705931495405182,
+   "Jp": -0.023558897243107772,
+   "Bsat_cl": 4.175751808173879,
+   "w2_per_spin": 135.76436137306362,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.15705931495405182,
+   "Jp": -0.023558897243107772,
+   "Bsat_cl": 4.175751808173879,
+   "w2_per_spin": 135.76436137306362,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.15705931495405182,
+   "Jp": -0.023558897243107772,
+   "Bsat_cl": 4.175751808173879,
+   "w2_per_spin": 135.76436137306362,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.16374269005847952,
+   "Jp": -0.024561403508771926,
+   "Bsat_cl": 4.353443374479149,
+   "w2_per_spin": 145.3913774925905,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.16374269005847952,
+   "Jp": -0.024561403508771926,
+   "Bsat_cl": 4.353443374479149,
+   "w2_per_spin": 145.3913774925905,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.16374269005847952,
+   "Jp": -0.024561403508771926,
+   "Bsat_cl": 4.353443374479149,
+   "w2_per_spin": 145.3913774925905,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.16374269005847952,
+   "Jp": -0.024561403508771926,
+   "Bsat_cl": 4.353443374479149,
+   "w2_per_spin": 145.3913774925905,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.16374269005847952,
+   "Jp": -0.024561403508771926,
+   "Bsat_cl": 4.353443374479149,
+   "w2_per_spin": 145.3913774925905,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.16374269005847952,
+   "Jp": -0.024561403508771926,
+   "Bsat_cl": 4.353443374479149,
+   "w2_per_spin": 145.3913774925905,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.16374269005847952,
+   "Jp": -0.024561403508771926,
+   "Bsat_cl": 4.353443374479149,
+   "w2_per_spin": 145.3913774925905,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.17042606516290726,
+   "Jp": -0.025563909774436087,
+   "Bsat_cl": 4.53113494078442,
+   "w2_per_spin": 155.4202772686271,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.17042606516290726,
+   "Jp": -0.025563909774436087,
+   "Bsat_cl": 4.53113494078442,
+   "w2_per_spin": 155.4202772686271,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.17042606516290726,
+   "Jp": -0.025563909774436087,
+   "Bsat_cl": 4.53113494078442,
+   "w2_per_spin": 155.4202772686271,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.17042606516290726,
+   "Jp": -0.025563909774436087,
+   "Bsat_cl": 4.53113494078442,
+   "w2_per_spin": 155.4202772686271,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.17042606516290726,
+   "Jp": -0.025563909774436087,
+   "Bsat_cl": 4.53113494078442,
+   "w2_per_spin": 155.4202772686271,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.17042606516290726,
+   "Jp": -0.025563909774436087,
+   "Bsat_cl": 4.53113494078442,
+   "w2_per_spin": 155.4202772686271,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.15,
+   "shell_ratios": [],
+   "J": 0.17042606516290726,
+   "Jp": -0.025563909774436087,
+   "Bsat_cl": 4.53113494078442,
+   "w2_per_spin": 155.4202772686271,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.52754825321225,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.52754825321225,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.52754825321225,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.52754825321225,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.52754825321225,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.52754825321225,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.1543513957307061,
+   "Jp": -0.015435139573070612,
+   "Bsat_cl": 4.103756087343295,
+   "w2_per_spin": 131.52754825321225,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 140.7863126212627,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 140.7863126212627,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 140.7863126212627,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 140.7863126212627,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 140.7863126212627,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 140.7863126212627,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16091954022988508,
+   "Jp": -0.01609195402298851,
+   "Bsat_cl": 4.278384005953647,
+   "w2_per_spin": 140.7863126212627,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16748768472906403,
+   "Jp": -0.016748768472906402,
+   "Bsat_cl": 4.453011924564,
+   "w2_per_spin": 150.4316168228446,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16748768472906403,
+   "Jp": -0.016748768472906402,
+   "Bsat_cl": 4.453011924564,
+   "w2_per_spin": 150.4316168228446,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16748768472906403,
+   "Jp": -0.016748768472906402,
+   "Bsat_cl": 4.453011924564,
+   "w2_per_spin": 150.4316168228446,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16748768472906403,
+   "Jp": -0.016748768472906402,
+   "Bsat_cl": 4.453011924564,
+   "w2_per_spin": 150.4316168228446,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16748768472906403,
+   "Jp": -0.016748768472906402,
+   "Bsat_cl": 4.453011924564,
+   "w2_per_spin": 150.4316168228446,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16748768472906403,
+   "Jp": -0.016748768472906402,
+   "Bsat_cl": 4.453011924564,
+   "w2_per_spin": 150.4316168228446,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.1,
+   "shell_ratios": [],
+   "J": 0.16748768472906403,
+   "Jp": -0.016748768472906402,
+   "Bsat_cl": 4.453011924564,
+   "w2_per_spin": 150.4316168228446,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.15173527037933818,
+   "Jp": -0.007586763518966909,
+   "Bsat_cl": 4.034200899422221,
+   "w2_per_spin": 127.68312353345785,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.15173527037933818,
+   "Jp": -0.007586763518966909,
+   "Bsat_cl": 4.034200899422221,
+   "w2_per_spin": 127.68312353345785,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.15173527037933818,
+   "Jp": -0.007586763518966909,
+   "Bsat_cl": 4.034200899422221,
+   "w2_per_spin": 127.68312353345785,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.15173527037933818,
+   "Jp": -0.007586763518966909,
+   "Bsat_cl": 4.034200899422221,
+   "w2_per_spin": 127.68312353345785,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.15173527037933818,
+   "Jp": -0.007586763518966909,
+   "Bsat_cl": 4.034200899422221,
+   "w2_per_spin": 127.68312353345785,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.15173527037933818,
+   "Jp": -0.007586763518966909,
+   "Bsat_cl": 4.034200899422221,
+   "w2_per_spin": 127.68312353345785,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.15173527037933818,
+   "Jp": -0.007586763518966909,
+   "Bsat_cl": 4.034200899422221,
+   "w2_per_spin": 127.68312353345785,
+   "theta_exch_check": -4.699999999999999
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.1581920903954802,
+   "Jp": -0.007909604519774011,
+   "Bsat_cl": 4.205869022801889,
+   "w2_per_spin": 136.6077414342413,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.1581920903954802,
+   "Jp": -0.007909604519774011,
+   "Bsat_cl": 4.205869022801889,
+   "w2_per_spin": 136.6077414342413,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.1581920903954802,
+   "Jp": -0.007909604519774011,
+   "Bsat_cl": 4.205869022801889,
+   "w2_per_spin": 136.6077414342413,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.1581920903954802,
+   "Jp": -0.007909604519774011,
+   "Bsat_cl": 4.205869022801889,
+   "w2_per_spin": 136.6077414342413,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.1581920903954802,
+   "Jp": -0.007909604519774011,
+   "Bsat_cl": 4.205869022801889,
+   "w2_per_spin": 136.6077414342413,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.1581920903954802,
+   "Jp": -0.007909604519774011,
+   "Bsat_cl": 4.205869022801889,
+   "w2_per_spin": 136.6077414342413,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.1581920903954802,
+   "Jp": -0.007909604519774011,
+   "Bsat_cl": 4.205869022801889,
+   "w2_per_spin": 136.6077414342413,
+   "theta_exch_check": -4.8999999999999995
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 145.90497639908673,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 145.90497639908673,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 145.90497639908673,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 145.90497639908673,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 145.90497639908673,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 145.90497639908673,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": -0.05,
+   "shell_ratios": [],
+   "J": 0.16464891041162225,
+   "Jp": -0.008232445520581113,
+   "Bsat_cl": 4.377537146181559,
+   "w2_per_spin": 145.90497639908673,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.14920634920634923,
+   "Jp": 0.0,
+   "Bsat_cl": 3.9669642177651845,
+   "w2_per_spin": 124.19923671932403,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.14920634920634923,
+   "Jp": 0.0,
+   "Bsat_cl": 3.9669642177651845,
+   "w2_per_spin": 124.19923671932403,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.14920634920634923,
+   "Jp": 0.0,
+   "Bsat_cl": 3.9669642177651845,
+   "w2_per_spin": 124.19923671932403,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.14920634920634923,
+   "Jp": 0.0,
+   "Bsat_cl": 3.9669642177651845,
+   "w2_per_spin": 124.19923671932403,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.14920634920634923,
+   "Jp": 0.0,
+   "Bsat_cl": 3.9669642177651845,
+   "w2_per_spin": 124.19923671932403,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.14920634920634923,
+   "Jp": 0.0,
+   "Bsat_cl": 3.9669642177651845,
+   "w2_per_spin": 124.19923671932403,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.14920634920634923,
+   "Jp": 0.0,
+   "Bsat_cl": 3.9669642177651845,
+   "w2_per_spin": 124.19923671932403,
+   "theta_exch_check": -4.700000000000001
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.15555555555555556,
+   "Jp": 0.0,
+   "Bsat_cl": 4.135771205755192,
+   "w2_per_spin": 132.82104508261824,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.15555555555555556,
+   "Jp": 0.0,
+   "Bsat_cl": 4.135771205755192,
+   "w2_per_spin": 132.82104508261824,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.15555555555555556,
+   "Jp": 0.0,
+   "Bsat_cl": 4.135771205755192,
+   "w2_per_spin": 132.82104508261824,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.15555555555555556,
+   "Jp": 0.0,
+   "Bsat_cl": 4.135771205755192,
+   "w2_per_spin": 132.82104508261824,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.15555555555555556,
+   "Jp": 0.0,
+   "Bsat_cl": 4.135771205755192,
+   "w2_per_spin": 132.82104508261824,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.15555555555555556,
+   "Jp": 0.0,
+   "Bsat_cl": 4.135771205755192,
+   "w2_per_spin": 132.82104508261824,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.15555555555555556,
+   "Jp": 0.0,
+   "Bsat_cl": 4.135771205755192,
+   "w2_per_spin": 132.82104508261824,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.16190476190476188,
+   "Jp": 0.0,
+   "Bsat_cl": 4.304578193745199,
+   "w2_per_spin": 141.8028534459124,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.16190476190476188,
+   "Jp": 0.0,
+   "Bsat_cl": 4.304578193745199,
+   "w2_per_spin": 141.8028534459124,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.16190476190476188,
+   "Jp": 0.0,
+   "Bsat_cl": 4.304578193745199,
+   "w2_per_spin": 141.8028534459124,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.16190476190476188,
+   "Jp": 0.0,
+   "Bsat_cl": 4.304578193745199,
+   "w2_per_spin": 141.8028534459124,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.16190476190476188,
+   "Jp": 0.0,
+   "Bsat_cl": 4.304578193745199,
+   "w2_per_spin": 141.8028534459124,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.16190476190476188,
+   "Jp": 0.0,
+   "Bsat_cl": 4.304578193745199,
+   "w2_per_spin": 141.8028534459124,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.0,
+   "shell_ratios": [],
+   "J": 0.16190476190476188,
+   "Jp": 0.0,
+   "Bsat_cl": 4.304578193745199,
+   "w2_per_spin": 141.8028534459124,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.14676034348165498,
+   "Jp": 0.00733801717408275,
+   "Bsat_cl": 3.988641617862262,
+   "w2_per_spin": 121.04691476286072,
+   "theta_exch_check": -4.7
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.14676034348165498,
+   "Jp": 0.00733801717408275,
+   "Bsat_cl": 3.988641617862262,
+   "w2_per_spin": 121.04691476286072,
+   "theta_exch_check": -4.7
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.14676034348165498,
+   "Jp": 0.00733801717408275,
+   "Bsat_cl": 3.988641617862262,
+   "w2_per_spin": 121.04691476286072,
+   "theta_exch_check": -4.7
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.14676034348165498,
+   "Jp": 0.00733801717408275,
+   "Bsat_cl": 3.988641617862262,
+   "w2_per_spin": 121.04691476286072,
+   "theta_exch_check": -4.7
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.14676034348165498,
+   "Jp": 0.00733801717408275,
+   "Bsat_cl": 3.988641617862262,
+   "w2_per_spin": 121.04691476286072,
+   "theta_exch_check": -4.7
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.14676034348165498,
+   "Jp": 0.00733801717408275,
+   "Bsat_cl": 3.988641617862262,
+   "w2_per_spin": 121.04691476286072,
+   "theta_exch_check": -4.7
+  },
+  {
+   "theta_exch": -4.7,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.14676034348165498,
+   "Jp": 0.00733801717408275,
+   "Bsat_cl": 3.988641617862262,
+   "w2_per_spin": 121.04691476286072,
+   "theta_exch_check": -4.7
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.15300546448087435,
+   "Jp": 0.007650273224043718,
+   "Bsat_cl": 4.158371048409592,
+   "w2_per_spin": 129.39473226348366,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.15300546448087435,
+   "Jp": 0.007650273224043718,
+   "Bsat_cl": 4.158371048409592,
+   "w2_per_spin": 129.39473226348366,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.15300546448087435,
+   "Jp": 0.007650273224043718,
+   "Bsat_cl": 4.158371048409592,
+   "w2_per_spin": 129.39473226348366,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.15300546448087435,
+   "Jp": 0.007650273224043718,
+   "Bsat_cl": 4.158371048409592,
+   "w2_per_spin": 129.39473226348366,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.15300546448087435,
+   "Jp": 0.007650273224043718,
+   "Bsat_cl": 4.158371048409592,
+   "w2_per_spin": 129.39473226348366,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.15300546448087435,
+   "Jp": 0.007650273224043718,
+   "Bsat_cl": 4.158371048409592,
+   "w2_per_spin": 129.39473226348366,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -4.9,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.15300546448087435,
+   "Jp": 0.007650273224043718,
+   "Bsat_cl": 4.158371048409592,
+   "w2_per_spin": 129.39473226348366,
+   "theta_exch_check": -4.9
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.1592505854800937,
+   "Jp": 0.007962529274004685,
+   "Bsat_cl": 4.328100478956922,
+   "w2_per_spin": 138.09113347816188,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.1592505854800937,
+   "Jp": 0.007962529274004685,
+   "Bsat_cl": 4.328100478956922,
+   "w2_per_spin": 138.09113347816188,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.1592505854800937,
+   "Jp": 0.007962529274004685,
+   "Bsat_cl": 4.328100478956922,
+   "w2_per_spin": 138.09113347816188,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.1592505854800937,
+   "Jp": 0.007962529274004685,
+   "Bsat_cl": 4.328100478956922,
+   "w2_per_spin": 138.09113347816188,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.1592505854800937,
+   "Jp": 0.007962529274004685,
+   "Bsat_cl": 4.328100478956922,
+   "w2_per_spin": 138.09113347816188,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.1592505854800937,
+   "Jp": 0.007962529274004685,
+   "Bsat_cl": 4.328100478956922,
+   "w2_per_spin": 138.09113347816188,
+   "theta_exch_check": -5.1
+  },
+  {
+   "theta_exch": -5.1,
+   "jp_over_j": 0.05,
+   "shell_ratios": [],
+   "J": 0.1592505854800937,
+   "Jp": 0.007962529274004685,
+   "Bsat_cl": 4.328100478956922,
+   "w2_per_spin": 138.09113347816188,
+   "theta_exch_check": -5.1
+  }
+ ],
+ "hash": "ff6ba180076a",
+ "Rn": 9744,
+ "sweeps": {
+  "anneal": 400,
+  "equil": 800,
+  "measure": 2000,
+  "n_or": 2
+ },
+ "elapsed_min": 35.66151371796926,
+ "nmeas": 1000,
+ "graph": true,
+ "multi": true
+}
