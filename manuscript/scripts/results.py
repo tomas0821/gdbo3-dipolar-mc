@@ -598,6 +598,65 @@ def compare_all():
     OUT['compare_all'] = out
 
 
+# ------------------------------------------------------------------------------------------------ thicker box (Deep Review c-8)
+def slab():
+    """4x4x6 (1152 spins, twelve layers) zero-field ladder at the selected point vs 4x4x3: heat-capacity maximum (same
+    definition as T_N3 elsewhere) and the crossing of U(O_z) with the 576-spin box, with the range where they agree within
+    one standard error."""
+    d = one('fss1152_446/pts/main_*')
+    if not d: print('slab: run missing'); return
+    r = A.load(d); fg = S2.find_groups(r); T6, U6, E6 = ladder(r, fg['C'], r.binder('Oz'))
+    r3 = A.load(MAIN); g3 = S2.find_groups(r3); T3, U3, E3 = ladder(r3, g3['C'], r3.binder('Oz'))
+    t = np.linspace(1.6, 1.95, 701); dU = np.interp(t, T6, U6) - np.interp(t, T3, U3)
+    e = np.hypot(np.interp(t, T6, E6), np.interp(t, T3, E3))
+    i = np.where(np.diff(np.sign(dU)) != 0)[0]; amb = t[np.abs(dU) < e]
+    OUT['slab_446'] = dict(TN3=float(S2.tn3(r)[0]), TN3_576=float(S2.tn3(r3)[0]), U_cross_576=[float(t[j]) for j in i],
+                           U_agree_range=[float(amb.min()), float(amb.max())] if len(amb) else None)
+    print('slab_446:', OUT['slab_446'])
+
+
+# ------------------------------------------------------------------------------------------------ isentropes from the measured entropy
+def lin_isentropes():
+    """Data-only check (Deep Review c-24, 2026-12-08): isentropes computed from the measured entropy itself (Lin SI
+    Fig. S10), followed from each ADR trace's own start (Fig. 4E, traces starting above 1.9 K) down to 1.8 T, inside the
+    plateau, and compared with the trace and with the model. S(T, B) is interpolated linearly in B between the measured
+    fields (5/7/9 T at the start, 1.5/2 T at 1.8 T). Sensitivity: the two crystals' internal fields may differ, taken as
+    +-0.3 T at the start and +-0.1 T at 1.8 T."""
+    C = {}
+    for lab, b in (('1p5', 1.5), ('2', 2.0), ('5', 5.0), ('7', 7.0), ('9', 9.0)):
+        T, S = dig(f'FigS10_S_{lab}T.csv'); o = np.argsort(T); C[b] = (T[o], S[o])
+    def S_at(T, b):                                    # linear in B between the measured curves
+        bs = sorted(C); lo = max(x for x in bs if x <= b) if b >= bs[0] else bs[0]
+        hi = min(x for x in bs if x >= b) if b <= bs[-1] else bs[-1]
+        s_lo = np.interp(T, *C[lo]); s_hi = np.interp(T, *C[hi])
+        return s_lo if hi == lo else s_lo + (b - lo) / (hi - lo) * (s_hi - s_lo)
+    Tg = np.linspace(max(C[1.5][0][0], C[2.0][0][0]), min(C[1.5][0][-1], C[2.0][0][-1]), 600)
+    def T_cal(S0, bt):
+        s = np.maximum.accumulate(S_at(Tg, bt))
+        return float(np.interp(S0, s, Tg)) if S0 >= s[0] else float('nan')
+    comp = OUT.get('compare_all') or json.load(open(ROOT + '/manuscript/numbers.json'))['compare_all']
+    model = {r['trace']: r for r in comp['isentropes_all']}
+    rows = []
+    for f in sorted(glob.glob(DIG + '/Fig4E_c*_Bi*_Ti*K.csv')):
+        B, T = dig(f.split('/')[-1]); o = np.argsort(B); Bs, Ts = B[o], T[o]
+        Bi, Ti = B[np.argmax(B)], T[np.argmax(B)]
+        if Ti <= 1.9: continue
+        Td = float(np.interp(1.8, Bs, Ts)); S0 = float(S_at(Ti, Bi)); dSdB = float((S_at(Ti, 9.0) - S_at(Ti, 5.0)) / 4)
+        Tc_ = T_cal(S0, 1.8)
+        sens = [T_cal(S0 + s * 0.3 * dSdB, bt) / Td for s in (-1, 0, 1) for bt in (1.7, 1.8, 1.9)]
+        m = model.get(f.split('/')[-1][:9], {})
+        rq = (m.get('q') or {}).get('ratio_1p8T'); rc = (m.get('cl') or {}).get('ratio_1p8T')
+        rows.append(dict(trace=f.split('/')[-1][:9], Ti=float(Ti), Bi=float(Bi), T_trace_1p8T=Td, T_from_S10=Tc_,
+                         ratio=Tc_ / Td, ratio_sens=[float(np.nanmin(sens)), float(np.nanmax(sens))],
+                         model_q_over_S10=(rq * Td / Tc_) if rq else None, model_cl_over_S10=(rc * Td / Tc_) if rc else None))
+    def rng(k):
+        v = [r[k] for r in rows if r[k] is not None and np.isfinite(r[k])]; return [float(min(v)), float(max(v))]
+    OUT['lin_isentropes'] = dict(n=len(rows), T_from_S10=rng('T_from_S10'), ratio=rng('ratio'),
+                                 ratio_sens=[float(min(r['ratio_sens'][0] for r in rows)), float(max(r['ratio_sens'][1] for r in rows))],
+                                 model_q_over_S10=rng('model_q_over_S10'), model_cl_over_S10=rng('model_cl_over_S10'), rows=rows)
+    print('lin_isentropes:', {k: v for k, v in OUT['lin_isentropes'].items() if k != 'rows'})
+
+
 # ------------------------------------------------------------------------------------------------ dS_M / RCP table (0 -> B, T >= 0.9 K)
 def dsm_table():
     """-dS_M(T; 0 -> B) = S(T, 0) - S(T, B) per mole of Gd, quantum-corrected (SQc) and classical (SQ), on T >= 0.9 K.
@@ -747,11 +806,12 @@ def figS_si():
 
 
 if __name__ == '__main__':
-    todo = sys.argv[1:] or ['fig3', 'fig4', 'fig5', 'fig6', 'dsm', 'figS_C', 'figS_branches', 'sens', 'figS_si', 'all']
+    todo = sys.argv[1:] or ['fig3', 'fig4', 'fig5', 'fig6', 'dsm', 'figS_C', 'figS_branches', 'sens', 'figS_si', 'all', 'linisen', 'slab']
     for t in todo:
         try:
             {'fig3': fig3, 'fig4': fig4, 'fig5': fig5, 'fig6': fig6, 'dsm': dsm_table, 'figS_C': figS_C,
-             'figS_branches': figS_branches, 'sens': sensitivity, 'figS_si': figS_si, 'all': compare_all}[t]()
+             'figS_branches': figS_branches, 'sens': sensitivity, 'figS_si': figS_si, 'all': compare_all,
+             'linisen': lin_isentropes, 'slab': slab}[t]()
             print('done', t)
         except Exception as ex:
             import traceback; traceback.print_exc(); print('FAILED', t)

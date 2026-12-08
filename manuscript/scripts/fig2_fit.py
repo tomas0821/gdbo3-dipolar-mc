@@ -13,6 +13,7 @@ S2.DIG = ROOT + '/data/digitised'
 scores = json.load(open(ROOT + '/runs/stage2_multi/pts/scores.json'))
 best = scores[0]
 scores = scores + json.load(open(ROOT + '/runs/stage2_ext/pts/scores.json'))   # grid extension to -4.5, -4.3 K
+scores = scores + json.load(open(ROOT + '/runs/stage2_ext2/pts/scores.json'))  # extension to -5.3, -5.5 K (Deep Review c-10)
 ACCEPT = [x for x in scores if x['score'] <= 0.9]                                 # within the run-to-run scatter of the minimum
 import glob
 PROD = glob.glob(ROOT + '/runs/prod576/pts/main_*')[0]          # production run at the selected point

@@ -44,7 +44,7 @@ authors' raw data.
 | `runs/<tag>/` | Outputs of every run: `results.npz`/`*.json` (observables per temperature and field), `n_final.npy` (final spin configurations), logs. Restart checkpoints are not included |
 | `runs/*.sh`, `runs/*.out` | Launch scripts and console logs, kept verbatim as records; they contain the original machine's paths |
 | `manuscript/scripts/results.py` | Computes every number quoted in the paper (`manuscript/numbers.json`) and draws Figs. 2–6 and the supplementary figures |
-| `manuscript/scripts/fig1_structure.py`, `fig2_fit.py`, `si_tables.py` | Fig. 1, Fig. 2, and the bodies of Supplementary Tables S8–S10 |
+| `manuscript/scripts/fig1_structure.py`, `fig2_fit.py`, `figS1_shape.py`, `si_tables.py` | Fig. 1 (OVITO render of the Gd lattice), Fig. 2, Supplementary Fig. S1 (schematic of the demagnetising-factor bound), and the bodies of Supplementary Tables S8–S10 |
 | `manuscript/scripts/cw_shared_c.py` | Curie–Weiss fits of the measured and the model susceptibility, with a separate and with a common Curie constant per field direction; writes `manuscript/cw_shared_c.json`, which `fig2_fit.py` reads |
 | `manuscript/numbers.json` | All quoted numbers, as produced by `results.py` |
 | `manuscript/figures/` | The figures as published in the submitted version |
@@ -54,6 +54,7 @@ Run tags:
 - `prod576`: production at the selected point, J′/J = −0.10 and Θ_exch = −4.7 K.
 - `branch576`: up and down field sweeps.
 - `fss1296`, `fss2304`: finite-size runs.
+- `fss1152_446`: zero-field ladder in a 4×4×6 box (twelve layers) at the selected point, the check on box thickness.
 - `si_oxide`, `si_borate`: the two single-ion parameter sets.
 - `val_*`, `validation`: engine validation.
 
@@ -65,16 +66,26 @@ cd manuscript/scripts
 python results.py          # writes ../numbers.json and ../figures/*.pdf from runs/ and data/digitised/
 python cw_shared_c.py      # writes ../cw_shared_c.json (Curie-Weiss fits, Fig. 2c)
 python fig2_fit.py         # Fig. 2
+python figS1_shape.py      # Supplementary Fig. S1
+python fig1_structure.py ../figures/fig1_structure   # Fig. 1; needs OVITO 3.17.0 (pip install ovito)
 ```
 
 - **Run location:** the scripts locate the archive root from their own path. Set `GDBO3_ROOT` to override it.
 - **Hardware:** `results.py` runs on a CPU in a few minutes. New Monte Carlo runs need a CUDA GPU; the paper's runs
-  used one NVIDIA RTX 3050 (8 GB).
+  used one NVIDIA RTX 3050 (6 GB).
 - **Reproducibility check:** the archive was tested by re-running `results.py` from this copy and comparing the
   output with the published `numbers.json`.
 
 ## Versions
 
+- **v1.3:** adds two runs requested in a pre-submission review. `stage2_ext2` extends the fit grid to Θ_exch = −5.3
+  and −5.5 K and shows that the fit region is closed there; `fss1152_446` is a zero-field ladder in a 4×4×6 box
+  (twelve layers) at the selected point. `results.py` gains `slab` (the thicker box against 4×4×3) and
+  `lin_isentropes` (isentropes computed from the measured entropy of Lin's Fig. S10, compared with their
+  demagnetisation traces and with the model), which write the new `numbers.json` keys `slab_446` and
+  `lin_isentropes`. `fig2_fit.py` adds the new grid points to Fig. 2b. Fig. 1 is now an OVITO render of the Gd lattice
+  (`fig1_structure.py`), and `figS1_shape.py` draws Supplementary Fig. S1. All other numbers and simulation outputs are
+  unchanged from v1.2.
 - **v1.2:** `results.py` no longer interpolates an isentrope across fields where it falls below 0.2 K, the lowest
   ladder temperature. In `numbers.json` (`compare_all.isentropes_all`), 28 Bose-corrected ratios at 0.5, 1.8 and 3.5 T
   that came from such interpolation are now null. The demagnetising-factor sensitivity of the 1.8 T ratio
@@ -88,7 +99,8 @@ python fig2_fit.py         # Fig. 2
 
 ## Software versions
 
-Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1, pandas 3.0.5, Matplotlib 3.11.1, PyTorch 2.13.0 (CUDA 13.0).
+Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1, pandas 3.0.5, Matplotlib 3.11.1, PyTorch 2.13.0 (CUDA 13.0); OVITO 3.17.0
+(Fig. 1 only).
 
 ## Licences
 
